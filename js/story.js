@@ -1,699 +1,179 @@
-/* ============================================================
-   story.js — all dialogue, cutscenes, quests, letter, credits
-   Written in the voices captured from the real chat.
-   ============================================================ */
+/* Dialogue, quests, letter and credits. */
 (function () {
   "use strict";
+  var C = { roshika: "#ffd27a", nik: "#7ec8ff", choying: "#ff8ab5", thapa: "#a8e6a1", sarika: "#ffb3c1", joe: "#c8b6ff", asmita: "#f7a8c4", aunty: "#e8d6a8", note: "#c8b6ff", phone: "#9fe0a0", all: "#ff8ab5" };
 
-  var C = {
-    roshi: "#ffd27a",
-    nik:   "#7ec8ff",
-    choy:  "#ff8ab5",
-    thapa: "#a8e6a1",
-    sari:  "#ffb3c1",
-    joe:   "#c8b6ff",
-    asmi:  "#f7a8c4",
-    aunty: "#e8d6a8",
-    note:  "#c8b6ff",
-    phone: "#9fe0a0",
-    all:   "#ff8ab5"
-  };
-
-  /* ---------------------------------------------------------
-     OBJECTIVES — derived from flags, shown in HUD
-     --------------------------------------------------------- */
   function objective() {
     var f = window.G ? window.G.flags : {};
-    if (!f.studied)   return "Finish your mock test (Z at the desk)";
-    if (!f.choying)   return "Meet Choying in the lane — scooty lesson";
-    if (!f.thapa)     return "Talk to Thapa — he's waiting by his bike";
-    if (!f.sarika)    return "Buy study supplies at Sarika's medical shop";
-    if (!f.joe)       return "Talk to Joe — he's been asking for you";
-    if (!f.invited)   return "Check your phone...";
-    if (!f.finaleStarted) return "Head EAST to the viewpoint — everyone's waiting";
-    if (!f.candles)   return "Blow out the candles (Z at the cake)";
-    return "Happy birthday, Roshi. ❤️";
+    if (!f.woke) return "Read the birthday card on the desk";
+    if (!f.choying) return "Follow the yellow-arrow sign to Choying";
+    if (!f.thapa) return "Ask Thapa about the second clue";
+    if (!f.sarika) return "Visit Sarika's shop for the paper clue";
+    if (!f.bench) return "Take the tea to the bench and read the postcard";
+    if (!f.joe) return "Find Joe near the viewpoint road";
+    if (!f.asmita) return "Return to Development Area and find Asmita";
+    if (!f.invited) return "Check your phone";
+    if (!f.finaleStarted) return "Follow the signs EAST to the viewpoint";
+    if (!f.candles) return "Make a wish at the cake";
+    return "Happy birthday, Roshika.";
   }
 
-  /* ---------------------------------------------------------
-     TITLE INTRO (black screen narration)
-     --------------------------------------------------------- */
   var intro = [
-    { bg: "black" },
-    { wait: 500 },
-    { say: "GANGTOK, SIKKIM", who: "" },
-    { say: "DEVELOPMENT AREA", who: "" },
-    { wait: 400 },
-    { say: "30 NOVEMBER", who: "" },
-    { say: "For most people, just another Sunday.", who: "" },
-    { say: "For ROSHIKA... it is her birthday.", who: "" },
-    { say: "One year until the judgeship. First: a mock test.", who: "" },
-    { wait: 600 },
-    { say: "MEANWHILE — Bagdogra airport, last night, 11:40 PM", who: "" },
-    { say: "\"I am here 😭 bb has no idea\"", who: "???", col: C.nik },
-    { say: "The surprise is ON.", who: "NIK", col: C.nik },
-    { wait: 500 },
-    { fn: function () { window.G.blackBG = false; window.G.fadeA = 1; } },
-    { fade: { from: 1, to: 0, dur: 700 } },
-    { music: "home" },
-    { toast: "OBJECTIVE: " + objective() }
+    { bg: "black" }, { wait: 500 }, { say: "GANGTOK, SIKKIM", who: "" }, { say: "DEVELOPMENT AREA", who: "" }, { wait: 350 },
+    { say: "30 NOVEMBER 2026", who: "" }, { say: "ROSHIKA'S BIRTHDAY", who: "" },
+    { say: "The judicial-services notebooks are still closed.", who: "" },
+    { say: "Mid-February is when Roshika promised herself she would begin.", who: "" },
+    { say: "Today is for being twenty-something, a little lost, and celebrated.", who: "" }, { wait: 500 },
+    { say: "Somewhere in town, a small plan is already in motion — built out of the people who make this place feel like home.", who: "" },
+    { fn: function () { window.G.blackBG = false; window.G.fadeA = 1; } }, { fade: { from: 1, to: 0, dur: 700 } }, { music: "home" }
   ];
 
-  /* ---------------------------------------------------------
-     PHONE CUTSCENE (after mock test)
-     --------------------------------------------------------- */
-  function phoneSteps() {
-    return [
-      { sfx: "phone" },
-      { say: "New message!", who: "PHONE", col: C.phone },
-      { say: "Good morning bb", who: "NIK", col: C.nik },
-      { say: "Happy birthdayyy in advance 😭🎉", who: "NIK", col: C.nik },
-      { say: "...it's not even midnight and you're already late", who: "ROSHIKA", col: C.roshi },
-      { say: "Study well today. Judge madam 😌", who: "NIK", col: C.nik },
-      { say: "I will. Mock test first.", who: "ROSHIKA", col: C.roshi },
-      { say: "I wish I was there hww", who: "NIK", col: C.nik },
-      { say: "Liar. You have IQM work.", who: "ROSHIKA", col: C.roshi },
-      { say: "😭❤️", who: "NIK", col: C.nik },
-      { wait: 350 },
-      { sfx: "phone" },
-      { say: "New message from Choying!", who: "PHONE", col: C.phone },
-      { say: "Park ma aaja scooty sikna parne thyo hoina?", who: "CHOYING", col: C.choy },
-      { say: "Aaja pakka. Ma chu lane ma.", who: "CHOYING", col: C.choy },
-      { flag: "phoneShown" },
-      { toast: "OBJECTIVE: Meet Choying in the lane" }
-    ];
-  }
+  function phoneSteps() { return [
+    { sfx: "phone" }, { say: "New message", who: "PHONE", col: C.phone }, { say: "Happy birthday, Roshika.", who: "NIK", col: C.nik },
+    { say: "Thank you. You remembered before I had coffee.", who: "ROSHIKA", col: C.roshika }, { say: "Of course I remembered. Also: no law notes today.", who: "NIK", col: C.nik },
+    { say: "They are not law notes. They are a very intimidating empty notebook.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February. That was the deal. Today, take a proper day off.", who: "NIK", col: C.nik },
+    { say: "Fine. One day off.", who: "ROSHIKA", col: C.roshika }, { say: "Good. Start with the yellow arrow outside. Trust the process.", who: "NIK", col: C.nik },
+    { say: "That sounds suspiciously like a plan.", who: "ROSHIKA", col: C.roshika }, { say: "Maybe. Go see Choying.", who: "NIK", col: C.nik },
+    { flag: "phoneShown" }, { toast: "NEW LEAD: Follow the yellow-arrow sign" }
+  ]; }
+  function groupSteps() { return [
+    { sfx: "phone" }, { say: "Development Area Gang — 4 new messages", who: "PHONE", col: C.phone },
+    { say: "Clue trail complete. Viewpoint, 7 PM. Come alone, Roshika.", who: "ASMITA", col: C.asmita }, { say: "And please follow the signs. We made them for a reason.", who: "SARIKA", col: C.sarika },
+    { say: "The signs are actually very good.", who: "THAPA", col: C.thapa }, { say: "They are extremely obvious.", who: "JOE", col: C.joe },
+    { say: "I have many questions.", who: "ROSHIKA", col: C.roshika }, { say: "Save them for the hill. And bring your brave face.", who: "NIK", col: C.nik },
+    { flag: "invited" }, { music: "eve" }, { toast: "OBJECTIVE: Head EAST to the viewpoint" }
+  ]; }
 
-  /* ---------------------------------------------------------
-     GROUP CHAT CUTSCENE (after all 4 errands)
-     --------------------------------------------------------- */
-  function groupSteps() {
-    return [
-      { sfx: "phone" },
-      { say: "Development Area Gang — 4 new messages", who: "PHONE", col: C.phone },
-      { say: "VIEWPOINT. 7 PM. DON'T be late.", who: "ASMITA", col: C.asmi },
-      { say: "I'm bringing cake 🎂", who: "SARIKA", col: C.sari },
-      { say: "I'm bringing my emotional damage", who: "CHOYING", col: C.choy },
-      { say: "I'm bringing the bike (sober this time)", who: "THAPA", col: C.thapa },
-      { say: "I'm bringing... faith?", who: "JOE", col: C.joe },
-      { say: "Roshi — it's important. Come.", who: "ASMITA", col: C.asmi },
-      { wait: 350 },
-      { sfx: "phone" },
-      { say: "bb", who: "NIK", col: C.nik },
-      { say: "go to the viewpoint ❤️", who: "NIK", col: C.nik },
-      { say: "Why is everyone being weird", who: "ROSHIKA", col: C.roshi },
-      { say: "JUST GO 😭", who: "NIK", col: C.nik },
-      { flag: "invited" },
-      { music: "eve" },
-      { toast: "OBJECTIVE: Head EAST to the viewpoint" }
-    ];
-  }
+  var QUIZ = { law: { title: "THE QUIET-ROOM QUIZ", pass: 3, qs: [
+    { q: "Which Beatles song begins with the words 'Here comes the...' ?", opts: ["Sun", "Moon", "Train", "Birthday"], a: 0, ok: "Sun. A solid beginning.", no: "The sun. A better answer than more overthinking." },
+    { q: "Which small thing can make an ordinary day feel like home?", opts: ["A timetable", "A familiar voice", "A courtroom", "A speech"], a: 1, ok: "Exactly. The small things count.", no: "A familiar voice. The small things count." },
+    { q: "When does Roshika begin judicial-services preparation?", opts: ["Tomorrow", "Tonight", "Mid-February 2027", "Never"], a: 2, ok: "Correct. The calendar is not a moral failure.", no: "Mid-February 2027. Today is off-duty." },
+    { q: "The best birthday instruction is...", opts: ["Do everything perfectly", "Answer every message", "Take the day as it comes", "Make a five-year plan"], a: 2, ok: "Correct. Very difficult. Very necessary.", no: "Take the day as it comes." },
+    { q: "What does a good friend bring to a clue trail?", opts: ["Pressure", "A clue", "A lecture", "A spreadsheet"], a: 1, ok: "A clue. Ideally not in Comic Sans.", no: "A clue. The rest can wait." }
+  ] } };
+  function quizResult(score) { return [
+    { say: score + "/5.", who: "ROSHIKA", col: C.roshika }, { say: score >= 4 ? "You still remember more than you think." : "Not perfect. Still yours.", who: "ROSHIKA", col: C.roshika },
+    { say: "Okay. Birthday mission accepted.", who: "ROSHIKA", col: C.roshika }, { flag: "woke" }, { sfx: "quest" }, { toast: "TASK COMPLETE: Opened the first clue" }
+  ]; }
 
-  /* ---------------------------------------------------------
-     MOCK TEST (quiz)
-     --------------------------------------------------------- */
-  function quizResult(score) {
-    var steps = [];
-    if (score >= 5) {
-      steps.push({ say: "5/5. Flawless.", who: "ROSHIKA", col: C.roshi });
-      steps.push({ say: "One year from now, the courtroom won't know what hit it.", who: "ROSHIKA", col: C.roshi });
-    } else if (score >= 3) {
-      steps.push({ say: score + "/5. Cleared.", who: "ROSHIKA", col: C.roshi });
-      steps.push({ say: "Enough to become a judge. Probably. Law is funny like that.", who: "ROSHIKA", col: C.roshi });
-    } else {
-      steps.push({ say: score + "/5... passed with grace marks 😭", who: "ROSHIKA", col: C.roshi });
-      steps.push({ say: "The judiciary survives another day. Barely.", who: "ROSHIKA", col: C.roshi });
-    }
-    steps.push({ sfx: "quest" });
-    steps.push({ toast: "TASK COMPLETE: Mock test finished" });
-    return steps;
-  }
-
-  var QUIZ = {
-    law: {
-      title: "MOCK TEST — Judicial Services Prep",
-      pass: 3,
-      qs: [
-        { q: "Which Article of the Constitution guarantees the Right to Life?",
-          opts: ["Article 19", "Article 21", "Article 14", "Article 32"], a: 1,
-          ok: "Correct! Article 21. Future judge behaviour.",
-          no: "It's Article 21. Write it down 10 times." },
-        { q: "The IPC has been replaced by which new law?",
-          opts: ["Bharatiya Nyaya Sanhita", "CrPC", "Evidence Act", "RTI Act"], a: 0,
-          ok: "BNS. You're scary prepared.",
-          no: "BNS — Bharatiya Nyaya Sanhita. The IPC is gone, ro." },
-        { q: "The highest judicial authority in India is the...",
-          opts: ["High Court", "Parliament", "Supreme Court", "President"], a: 2,
-          ok: "Supreme Court. Obviously.",
-          no: "Supreme Court! Where you'll be sitting one day." },
-        { q: "Fundamental Rights live in which Part of the Constitution?",
-          opts: ["Part III", "Part IV", "Part I", "Schedule 8"], a: 0,
-          ok: "Part III. Textbook perfect.",
-          no: "Part III — Fundamental Rights. Remember it." },
-        { q: "Choying asks you to validate his Diya decision. You...",
-          opts: ["Validate him fully", "Never validate 😌", "Call Diya yourself", "Ask Thapa"], a: 1,
-          ok: "Correct. We listen, we don't judge — and we definitely don't validate.",
-          no: "The correct answer is: never validate. You already know this." }
-      ]
-    }
-  };
-
-  /* ---------------------------------------------------------
-     FINALE (viewpoint trigger)
-     --------------------------------------------------------- */
   var finale = [
-    { sfx: "fanfare" },
-    { say: "SURPRISE!!!!!!!!", who: "EVERYONE", col: C.all },
-    { say: "HAPPY BIRTHDAY ROOOO!", who: "CHOYING", col: C.choy },
-    { say: "Cake first, tears later.", who: "SARIKA", col: C.sari },
-    { say: "I prayed for this moment. Literally. This morning.", who: "JOE", col: C.joe },
-    { say: "See? Sober. Told you.", who: "THAPA", col: C.thapa },
-    { say: "I picked the outfit. You're welcome.", who: "ASMITA", col: C.asmi },
-    { say: "...", who: "ROSHIKA", col: C.roshi },
-    { say: "Okay — one more person came a really, really long way.", who: "ASMITA", col: C.asmi },
-    { fade: { from: 0, to: 1, dur: 450 } },
-    { spawn: { id: "nik", sprite: "nik", x: 10, y: 4, dir: "down" } },
-    { wait: 450 },
-    { fade: { from: 1, to: 0, dur: 450 } },
-    { walk: { id: "nik", path: [[10, 5], [10, 6]], speed: 3.2 } },
-    { say: "Happy birthday bb 😭❤️", who: "NIK", col: C.nik },
-    { say: "I'm not in Manipal, ro. I was on a flight last night.", who: "NIK", col: C.nik },
-    { say: "...", who: "ROSHIKA", col: C.roshi },
-    { say: "You're an idiot.", who: "ROSHIKA", col: C.roshi },
-    { say: "Your idiot. Now come here.", who: "NIK", col: C.nik },
-    { flag: "finaleStarted" },
-    { toast: "Blow out the candles! (Z at the cake)" }
+    { sfx: "fanfare" }, { say: "SURPRISE!", who: "EVERYONE", col: C.all }, { say: "Happy birthday, Roshika!", who: "CHOYING", col: C.choying },
+    { say: "You followed every sign. We were beginning to worry about the last one.", who: "SARIKA", col: C.sarika }, { say: "The last one was uphill. That was hostile design.", who: "ROSHIKA", col: C.roshika },
+    { say: "But you made it. That was the point.", who: "JOE", col: C.joe }, { say: "And every clue arrived intact. Mostly because Sarika took charge of the important parts.", who: "THAPA", col: C.thapa },
+    { say: "One more person had a very specific idea about the whole thing.", who: "ASMITA", col: C.asmita }, { fade: { from: 0, to: 1, dur: 450 } },
+    { spawn: { id: "nik", sprite: "nik", x: 10, y: 4, dir: "down" } }, { wait: 350 }, { fade: { from: 1, to: 0, dur: 450 } }, { walk: { id: "nik", path: [[10, 5], [10, 6]], speed: 3.2 } },
+    { say: "Happy birthday, Roshika.", who: "NIK", col: C.nik }, { say: "You planned a whole detective story around everyone I know?", who: "ROSHIKA", col: C.roshika },
+    { say: "Around the little pieces of your world. I wanted today to feel like yours.", who: "NIK", col: C.nik }, { say: "That is annoyingly thoughtful.", who: "ROSHIKA", col: C.roshika },
+    { say: "I'll take that.", who: "NIK", col: C.nik }, { flag: "finaleStarted" }, { toast: "Make a wish at the cake" }
   ];
 
-  /* ---------------------------------------------------------
-     NIK'S LETTER
-     --------------------------------------------------------- */
-  var letter = {
-    head: "Roshi,",
-    body: [
-      "Happy birthday, robroo. 🎂",
-      "You're going to say \u201cwhy are you being sappy\u201d — so I'll be quick.",
-      "In one year you'll be a judge, and the whole courtroom will have to listen to you. I've watched you study when you're tired, argue when you're right, and stay kind when you don't have to be. That's the girl I get to love.",
-      "I was on a flight last night so I could be the first face you see today. Worth it. (Please don't tell Dinesh — he'll fire me. Again. For the third time.)",
-      "Thank you for never validating Choying, for never riding with Thapa, for saying \u201cno, Joe\u201d so many times it became a catchphrase, and for overthinking yourself to sleep every night. I'll be here to untangle it.",
-      "You once said you wanted to love me like the very first time you loved me. I do. Every time. Even when you're glitchin. Even when you say \u201cI'm mad tired\u201d at 2 PM.",
-      "I'm still younger than you — give me one year. I'll grow into it. (In spirit. I'll be taller in spirit.)",
-      "You owe me a cheesecake, by the way.",
-      "Now come here. Cake first, tears later."
-    ],
-    sig: "yours always,\nNik ❤️"
-  };
+  var letter = { head: "Roshika,", body: [
+    "Happy birthday, my love. 🎂",
+    "I hope this year is gentle with you, exciting in all the right ways, and full of the things that make you feel most like yourself. I hope we get to celebrate this birthday — and every birthday after it — together for years and years.",
+    "I'm sorry I couldn't be there with you today. College had other plans for me and got in the way of the plans I had to see you. But I still wanted to make you something you could keep.",
+    "I hope that, years from now, we can open this little game and remember this part of us: our first year together, the people around you, the streets you know by heart, and all the tiny stories that made those days ours.",
+    "More than anything, I wanted it to remind you how deeply I love you — on the easy days, the messy ones, and every ordinary day in between.",
+    "You deserve to be celebrated, today and always."
+  ], sig: "yours always,\nNik ❤️" };
+  var credits = ["ROSHIKA: THE BIRTHDAY QUEST", "", "a gift from Nik", "", "--------------------------------", "", "CAST", "", "ROSHIKA ... herself", "NIK ... the surprise", "CHOYING ... the yellow scooter", "THAPA ... keeper of the second clue", "SARIKA ... paper-clue specialist", "JOE ... the viewpoint lookout", "ASMITA ... the organiser", "AUNTY ... neighbourhood wisdom", "", "--------------------------------", "", "Made with ❤️ by Nik", "30 November 2026", "", "HAPPY BIRTHDAY, ROSHIKA", "", "", "press ENTER to play again"];
 
-  /* ---------------------------------------------------------
-     CREDITS
-     --------------------------------------------------------- */
-  var credits = [
-    "ROSHIKA: THE BIRTHDAY QUEST",
-    "",
-    "a gift from Nik",
-    "",
-    "--------------------------------",
-    "",
-    "CAST",
-    "",
-    "ROSHIKA ... herself",
-    "NIK ... the guy on the flight",
-    "CHOYING ... the yellow scooter",
-    "THAPA ... the bike (sober)",
-    "SARIKA ... the medical shop",
-    "JOE ... the chamber",
-    "ASMITA ... the outfit",
-    "AUNTY ... the blessing",
-    "",
-    "--------------------------------",
-    "",
-    "SPECIAL THANKS",
-    "",
-    "Choying's emotional damage",
-    "Thapa's potholes",
-    "Sarika's boyfriend's money",
-    "Joe's faith",
-    "Asmita's room (unseen)",
-    "Dinesh (not invited)",
-    "",
-    "--------------------------------",
-    "",
-    "Made with \u2764\ufe0f by Nik",
-    "30 November 2026",
-    "",
-    "HAPPY BIRTHDAY, ROSHI",
-    "",
-    "",
-    "",
-    "press ENTER to play again"
-  ];
-
-  /* ---------------------------------------------------------
-     SCRIPTS
-     --------------------------------------------------------- */
-
-  /* ---------- HOME ---------- */
   var homeScripts = {
-
-    table: function () {
-      var f = window.G.flags;
-      if (!f.studied) {
-        return [
-          { say: "The desk. One mock test between you and the judgeship.", who: "ROSHIKA", col: C.roshi },
-          { say: "Sit down. Focus. One hour.", who: "ROSHIKA", col: C.roshi },
-          { quiz: "law" },
-          { flag: "studied" }
-        ];
-      }
-      return [
-        { say: "Test done. Notes everywhere. Normal Roshi things.", who: "ROSHIKA", col: C.roshi },
-        { say: "One year. That's all it takes.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    bed: function () {
-      return [
-        { say: "Your bed. Still warm. Tempting.", who: "ROSHIKA", col: C.roshi },
-        { say: "No. Birthday missions first. Sleep later.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    shelf: function () {
-      return [
-        { say: "Law books, energy drinks, one sad chocolate from August.", who: "ROSHIKA", col: C.roshi },
-        { say: "Hmm. Sarika's shop will have supplies.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    window: function () {
-      var f = window.G.flags;
-      if (f.invited) {
-        return [
-          { say: "The lane is glowing orange. Everyone's heading up the hill.", who: "ROSHIKA", col: C.roshi },
-          { say: "Why is everyone being so weird today...", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "Gangtok. Mountains, mist, and absolutely everyone knowing your business.", who: "ROSHIKA", col: C.roshi },
-        { say: "Somewhere out there, Choying is waiting with a yellow scooter.", who: "ROSHIKA", col: C.roshi }
-      ];
-    }
+    table: function () { var f = window.G.flags; if (!f.woke) return [{ say: "An empty notebook, a February calendar page, and a folded birthday card.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February is for preparation. Today is not for proving anything.", who: "ROSHIKA", col: C.roshika }, { say: "The card says: 'Four people, four little clues. Start where the scooter is yellow.'", who: "NOTE", col: C.note }, { say: "There is a tiny quiz at the bottom. Nik, obviously.", who: "ROSHIKA", col: C.roshika }, { quiz: "law" }]; return [{ say: "The desk can wait. The February calendar has not moved.", who: "ROSHIKA", col: C.roshika }]; },
+    bed: function () { return [{ say: "The bed makes a convincing case for staying in.", who: "ROSHIKA", col: C.roshika }]; },
+    shelf: function () { return [{ say: "Beatles CDs, a tangled charger, and one photo that should probably be framed properly.", who: "ROSHIKA", col: C.roshika }, { say: "A good shelf: slightly chaotic, but familiar.", who: "ROSHIKA", col: C.roshika }]; },
+    guitar: function () { var f = window.G.flags; if (!f.woke) return [
+      { say: "My guitar. Slightly out of tune, but still mine.", who: "ROSHIKA", col: C.roshika }, { say: "Maybe I'll pick it up again soon.", who: "ROSHIKA", col: C.roshika }
+    ]; return [{ say: "The guitar is still there, waiting without any drama.", who: "ROSHIKA", col: C.roshika }]; },
+    window: function () { return [{ say: "Mist over Gangtok, and a yellow arrow pointing down the lane.", who: "ROSHIKA", col: C.roshika }]; }
   };
-
-  /* ---------- STREET ---------- */
   var streetScripts = {
-
-    choying: function () {
-      var f = window.G.flags;
-      if (!f.choyingTalked) {
-        return [
-          { say: "BRO. She texted me again.", who: "CHOYING", col: C.choy },
-          { say: "Diya. Again.", who: "CHOYING", col: C.choy },
-          { say: "...", who: "ROSHIKA", col: C.roshi },
-          { say: "Tell me I did the right thing leaving her.", who: "CHOYING", col: C.choy },
-          { say: "Validate me. Please. Just a little validation 😭", who: "CHOYING", col: C.choy },
-          {
-            choice: {
-              opts: ["Validate him", "Don't validate 😌"],
-              branches: [
-                /* validate */
-                [
-                  { say: "I... guess you did right?", who: "ROSHIKA", col: C.roshi },
-                  { say: "THANK YOU. Finally someone.", who: "CHOYING", col: C.choy },
-                  { say: "Validation received. I am healed.", who: "CHOYING", col: C.choy },
-                  { say: "...why did I just say that.", who: "ROSHIKA", col: C.roshi }
-                ],
-                /* don't validate */
-                [
-                  { say: "No.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Ayyy even you? 😭", who: "CHOYING", col: C.choy },
-                  { say: "We listen, we don't judge. We also don't validate.", who: "ROSHIKA", col: C.roshi },
-                  { say: "You're worse than Thapa", who: "CHOYING", col: C.choy }
-                ]
-              ]
-            }
-          },
-          { flag: "choyingTalked" },
-          { say: "Anyway — scooty aaja sikne? Yellow scooter ready cha.", who: "CHOYING", col: C.choy },
-          {
-            choice: {
-              opts: ["Learn today", "Not until you sort things with Diya"],
-              branches: [
-                [
-                  { say: "Okay okay — hop on!", who: "CHOYING", col: C.choy },
-                  { wait: 400 },
-                  { sfx: "crash" },
-                  { say: "...", who: "ROSHIKA", col: C.roshi },
-                  { say: "The fence says no, Roshi.", who: "CHOYING", col: C.choy },
-                  { say: "I'll learn when your life is less of a crash.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Ayyy 💀", who: "CHOYING", col: C.choy }
-                ],
-                [
-                  { say: "Not until you sort things with Diya.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Ayyy everybody betraying me", who: "CHOYING", col: C.choy },
-                  { say: "Also stop seeking validation from me. I don't give it. 😌", who: "ROSHIKA", col: C.roshi },
-                  { say: "You're worse than Thapa", who: "CHOYING", col: C.choy }
-                ]
-              ]
-            }
-          },
-          { flag: "choying" },
-          { sfx: "quest" },
-          { toast: "TASK COMPLETE: Survived the Choying encounter" }
-        ];
-      }
-      /* repeat talk */
-      if (!f.invited) {
-        return [
-          { say: "Diya texted. Again. I'm saving my emotional damage for later.", who: "CHOYING", col: C.choy },
-          { say: "Good. There's a limit, even for you.", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "7 PM! Viewpoint! Don't be late, birthday person!", who: "CHOYING", col: C.choy },
-        { say: "I'm always on time. It's you people I worry about.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    thapa: function () {
-      var f = window.G.flags;
-      if (!f.thapaTalked) {
-        return [
-          { say: "Yo. Lift chahiyo?", who: "THAPA", col: C.thapa },
-          { say: "Bike ready cha. Ma ta bilkul high chaina aaja 😶", who: "THAPA", col: C.thapa },
-          { say: "(He is absolutely not sober.)", who: "ROSHIKA", col: C.roshi },
-          {
-            choice: {
-              opts: ["Take the lift", "Decline politely"],
-              branches: [
-                [
-                  { say: "One small lift...", who: "ROSHIKA", col: C.roshi },
-                  { wait: 400 },
-                  { sfx: "crash" },
-                  { say: "I saw my whole life flash. Never again.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Ayyy that was just a pothole", who: "THAPA", col: C.thapa }
-                ],
-                [
-                  { say: "Hasss, ma ta hidda chalchu. Take care la.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Suit yourself", who: "THAPA", col: C.thapa },
-                  { say: "Btw — Choying lai bhana Diya sanga sambhandha rakhna.", who: "THAPA", col: C.thapa },
-                  { say: "Last time pani same bheko thyo. Usley ta lastai dukha pako thyo.", who: "THAPA", col: C.thapa },
-                  { say: "(First useful thing Thapa has ever said.)", who: "ROSHIKA", col: C.roshi }
-                ]
-              ]
-            }
-          },
-          { flag: "thapaTalked" },
-          { say: "Anyway — aaja park ma chhu. Choying ko scooty sikna parcha hoina?", who: "THAPA", col: C.thapa },
-          { flag: "thapa" },
-          { sfx: "quest" },
-          { toast: "TASK COMPLETE: Survived Thapa" }
-        ];
-      }
-      if (!f.invited) {
-        return [
-          { say: "Bike's fine. I'm fine. Everything's fine 😶", who: "THAPA", col: C.thapa },
-          { say: "Famous last words.", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "Viewpoint 7 PM. I'll bring the bike. Slowly.", who: "THAPA", col: C.thapa },
-        { say: "Walk, Thapa. For everyone's sake.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    aunty: function () {
-      var f = window.G.flags;
-      if (!f.invited) {
-        return [
-          { say: "Birthday ho aaja timro? Aama lai bhana, mitho banauchha", who: "AUNTY", col: C.aunty },
-          { say: "Hoina aunty, ...holia.", who: "ROSHIKA", col: C.roshi },
-          { say: "La la, dhalo dhalo 🙏", who: "AUNTY", col: C.aunty },
-          { say: "(I did not lie. I almost lied.)", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "La, birthday ko din ma rato rato hau! 🙏", who: "AUNTY", col: C.aunty },
-        { say: "Thank you, aunty ❤️", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    asmita_door: function () {
-      return [
-        { say: "*knock knock*", who: "" },
-        { say: "Locked. There's a note taped to the door.", who: "ROSHIKA", col: C.roshi },
-        { say: "Gone to work. See you at 7! Bring appetite. — A", who: "NOTE", col: C.note },
-        { say: "...why does everyone sound suspicious today", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    choying_door: function () {
-      return [
-        { say: "Choying's house.", who: "ROSHIKA", col: C.roshi },
-        { say: "From inside: 'DIYA I SWEAR—'", who: "" },
-        { say: "Some things never change.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    home_door: function () {
-      return [
-        { say: "Your own door. You just came out of it.", who: "ROSHIKA", col: C.roshi },
-        { say: "Mission first. Room later.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    sign: function () {
-      return [
-        { say: "DEVELOPMENT AREA — Gangtok.", who: "ROSHIKA", col: C.roshi },
-        { say: "Population: everyone knows everyone.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    scooter: function () {
-      return [
-        { say: "Choying's yellow scooter. Practically a landmark of Development Area.", who: "ROSHIKA", col: C.roshi },
-        { say: "Brighter than his love life. Which is saying something.", who: "ROSHIKA", col: C.roshi }
-      ];
-    }
+    choying: function () { var f = window.G.flags; if (!f.choying) return [
+      { say: "There she is. Birthday detective.", who: "CHOYING", col: C.choying }, { say: "You knew about the card on my desk.", who: "ROSHIKA", col: C.roshika },
+      { say: "I knew you would find it. Nik asked us to make sure you actually left the house.", who: "CHOYING", col: C.choying }, { say: "That is a fair concern.", who: "ROSHIKA", col: C.roshika },
+      { say: "Before the clue: Diya texted me again.", who: "CHOYING", col: C.choying },
+      { say: "Choying, please do not start on my birthday.", who: "ROSHIKA", col: C.roshika },
+      { say: "I know, I know. It is just weird. I left something steady to go back to something complicated.", who: "CHOYING", col: C.choying },
+      { say: "You do not need me to validate that decision. You need to be honest with yourself.", who: "ROSHIKA", col: C.roshika },
+      { say: "Fair. That was a very Roshika answer.", who: "CHOYING", col: C.choying },
+      { say: "Birthday rule: no Diya analysis. Not today.", who: "ROSHIKA", col: C.roshika },
+      { say: "Deal. I can be normal for one clue.", who: "CHOYING", col: C.choying },
+      { say: "Your next clue is with Thapa. He is by the bike, pretending the route is a secret mission.", who: "CHOYING", col: C.choying }, { say: "Also, when you feel like it, we can do a slow scooty lesson. No pressure today.", who: "CHOYING", col: C.choying },
+      { say: "Slow sounds good.", who: "ROSHIKA", col: C.roshika }, { flag: "choying" }, { sfx: "quest" }, { toast: "CLUE 1: Thapa has the next direction" }
+    ]; return [{ say: "Thapa is near the bike. The blue-arrow sign agrees with me.", who: "CHOYING", col: C.choying }]; },
+    thapa: function () { var f = window.G.flags; if (!f.thapa) return [
+      { say: "Roshika. I have been entrusted with a very important folded piece of paper.", who: "THAPA", col: C.thapa }, { say: "That sounds dangerous in your hands.", who: "ROSHIKA", col: C.roshika },
+      { say: "It is completely safe. See? Still folded.", who: "THAPA", col: C.thapa }, { say: "The paper says: 'Find the person with tea, biscuits, and no patience for drama.'", who: "THAPA", col: C.thapa },
+      { say: "Sarika.", who: "ROSHIKA", col: C.roshika }, { say: "Exactly. The shop is down the road. I put up the blue sign in case the poetry was too much.", who: "THAPA", col: C.thapa },
+      { say: "Also, I saw Choying talking about Diya again. It is strange watching him walk back into that situation.", who: "THAPA", col: C.thapa },
+      { say: "I know. But I told him I am not doing Diya talk today.", who: "ROSHIKA", col: C.roshika },
+      { say: "Good. It is his mess to understand. We can just be around if he needs us.", who: "THAPA", col: C.thapa },
+      { say: "Exactly. Now give me the clue before this becomes another discussion.", who: "ROSHIKA", col: C.roshika },
+      { say: "You made the signs?", who: "ROSHIKA", col: C.roshika }, { say: "I held the tape. Asmita did the writing. Important distinction.", who: "THAPA", col: C.thapa },
+      { say: "That explains why they are legible.", who: "ROSHIKA", col: C.roshika }, { say: "I accept this compliment with grace.", who: "THAPA", col: C.thapa },
+      { say: "The sign is doing excellent work.", who: "ROSHIKA", col: C.roshika }, { flag: "thapa" }, { sfx: "quest" }, { toast: "CLUE 2: Follow the blue arrow to Sarika" }
+    ]; return [{ say: "The blue arrow, Roshika. It is confidently pointing to the road.", who: "THAPA", col: C.thapa }]; },
+    asmita: function () { var f = window.G.flags; if (!f.joe) return [{ say: "Not yet. Go find the hill philosopher first.", who: "ASMITA", col: C.asmita }]; if (!f.asmita) return [
+      { say: "There you are. I was beginning to think Joe had recruited you into a debate.", who: "ASMITA", col: C.asmita },
+      { say: "He was very reasonable today. It was unsettling.", who: "ROSHIKA", col: C.roshika },
+      { say: "Good. Then you earned the final envelope.", who: "ASMITA", col: C.asmita },
+      { say: "Please tell me it is not another riddle about a hill.", who: "ROSHIKA", col: C.roshika },
+      { say: "No riddle. Just a little reminder to wear something warm and come to the viewpoint at seven.", who: "ASMITA", col: C.asmita },
+      { say: "You have all been suspiciously organised.", who: "ROSHIKA", col: C.roshika },
+      { say: "We had a spreadsheet. I will deny that if anyone asks.", who: "ASMITA", col: C.asmita },
+      { say: "That explains everything.", who: "ROSHIKA", col: C.roshika },
+      { flag: "asmita" }, { sfx: "quest" }, { toast: "FINAL CLUE: Check your phone" }
+    ]; return [{ say: "Warm layer, viewpoint, seven. You have all the information now.", who: "ASMITA", col: C.asmita }]; },
+    aunty: function () { return [{ say: "Aaja birthday ho, Roshika?", who: "AUNTY", col: C.aunty }, { say: "Ho, aunty. Just going out for a little while.", who: "ROSHIKA", col: C.roshika }, { say: "Ramrari janu. Keep the house lively, hai.", who: "AUNTY", col: C.aunty }, { say: "I will. Thank you, aunty.", who: "ROSHIKA", col: C.roshika }]; },
+    asmita_door: function () { return [{ say: "A note: 'No peeking. Viewpoint at 7. — Asmita'", who: "NOTE", col: C.note }]; },
+    choying_door: function () { return [{ say: "Choying's door is shut. For once, the lane is quieter than his scooter.", who: "ROSHIKA", col: C.roshika }]; },
+    home_door: function () { return [{ say: "The cosy little room can wait. There is a clue trail outside.", who: "ROSHIKA", col: C.roshika }]; },
+    sign: function () { return [{ say: "YELLOW ARROW → CHOYING'S SCOOTER", who: "SIGN", col: C.note }, { say: "At least somebody made this easy.", who: "ROSHIKA", col: C.roshika }]; },
+    route_sign: function () { return [{ say: "BLUE ARROW ↓ GANGTOK ROAD / SARIKA'S SHOP", who: "SIGN", col: C.note }]; },
+    scooter: function () { return [{ say: "Choying's yellow scooter. Visible, parked, and not hidden behind him.", who: "ROSHIKA", col: C.roshika }]; }
   };
-
-  /* ---------- ROAD ---------- */
   var roadScripts = {
-
-    sarika: function () {
-      var f = window.G.flags;
-      if (!f.sarikaTalked) {
-        return [
-          { say: "The usual?", who: "SARIKA", col: C.sari },
-          { say: "Energy drink + biscuits. Exam season.", who: "ROSHIKA", col: C.roshi },
-          { say: "Take this too — on the house. It's my boyfriend's money anyway 😌", who: "SARIKA", col: C.sari },
-          { say: "...your boyfriend funds my caffeine?", who: "ROSHIKA", col: C.roshi },
-          { say: "He's buying me a car after marriage. Maybe. If I don't change my mind.", who: "SARIKA", col: C.sari },
-          { say: "Sarika, you'll change your mind by Thursday.", who: "ROSHIKA", col: C.roshi },
-          { say: "Obviously. Anyway — happy birthday for tomor— I mean, today. Don't tell anyone I said it early.", who: "SARIKA", col: C.sari },
-          { flag: "sarikaTalked" },
-          { flag: "sarika" },
-          { sfx: "quest" },
-          { toast: "TASK COMPLETE: Party supplies secured" }
-        ];
-      }
-      if (!f.invited) {
-        return [
-          { say: "Boyfriend just transferred again. The car is coming. Someday.", who: "SARIKA", col: C.sari },
-          { say: "Thursday, Sarika. Thursday.", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "7 PM! And Roshi — cake is my contribution. Don't you dare arrive early.", who: "SARIKA", col: C.sari },
-        { say: "Wouldn't dream of it.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    joe: function () {
-      var f = window.G.flags;
-      if (!f.joeTalked) {
-        return [
-          { say: "Roshi! Perfect timing.", who: "JOE", col: C.joe },
-          { say: "My dad's chamber — you should join. Internship, free. I already told him about you.", who: "JOE", col: C.joe },
-          { say: "Joe, I'm prepping for Judicial Services, not chamber life.", who: "ROSHIKA", col: C.roshi },
-          { say: "One year is long! Experience counts. Plus — free chai.", who: "JOE", col: C.joe },
-          {
-            choice: {
-              opts: ["Maybe later", "Definitely not"],
-              branches: [
-                [
-                  { say: "Maybe later, Joe. Promise... kind of.", who: "ROSHIKA", col: C.roshi },
-                  { say: "'Maybe later' is how it starts! I'll tell dad!", who: "JOE", col: C.joe },
-                  { say: "JOE NO—", who: "ROSHIKA", col: C.roshi }
-                ],
-                [
-                  { say: "Definitely not.", who: "ROSHIKA", col: C.roshi },
-                  { say: "Cold. But fair.", who: "JOE", col: C.joe }
-                ]
-              ]
-            }
-          },
-          { flag: "joeTalked" },
-          { say: "Also — can you set me up with someone? Single aunty nearby?", who: "JOE", col: C.joe },
-          { say: "No, Joe.", who: "ROSHIKA", col: C.roshi },
-          { say: "Why does everyone—", who: "JOE", col: C.joe },
-          { say: "Fine. Also, have you thought about faith? Because I was reading this morning—", who: "JOE", col: C.joe },
-          { say: "Love you Joe, bye!", who: "ROSHIKA", col: C.roshi },
-          { say: "She's running. She always runs.", who: "JOE", col: C.joe },
-          { flag: "joe" },
-          { sfx: "quest" },
-          { toast: "TASK COMPLETE: Dodged Joe's chamber offer" }
-        ];
-      }
-      if (!f.invited) {
-        return [
-          { say: "I'm praying for your birthday, Roshi. Just so you know.", who: "JOE", col: C.joe },
-          { say: "Thank you, Joe. Genuinely. ❤️", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "7 PM! I'll be early. I like being early. It's a virtue.", who: "JOE", col: C.joe },
-        { say: "It's not, but okay Joe.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    sign: function () {
-      return [
-        { say: "GANGTOK — 1,650 m above sea level.", who: "ROSHIKA", col: C.roshi },
-        { say: "And about 2 meters above everyone's drama.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    bench: function () {
-      var f = window.G.flags;
-      if (f.invited) {
-        return [
-          { say: "Empty bench. Normally you'd sit and overthink for an hour.", who: "ROSHIKA", col: C.roshi },
-          { say: "Not tonight. Tonight something's happening.", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "The thinking bench. Where you solve everyone's problems except your own.", who: "ROSHIKA", col: C.roshi },
-        { say: "Sit later. Errands now.", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    shop: function () {
-      return [
-        { say: "SARIKA'S MEDICAL & GENERAL STORE", who: "" },
-        { say: "Half the street calls it 'the protection shop'. Sarika loves that.", who: "ROSHIKA", col: C.roshi },
-        { say: "Talk to Sarika at the counter.", who: "ROSHIKA", col: C.roshi }
-      ];
-    }
+    sarika: function () { var f = window.G.flags; if (!f.sarika) return [
+      { say: "You found the shop. Tea or an energy drink?", who: "SARIKA", col: C.sarika }, { say: "Tea. It is my birthday and I am trying to make responsible choices.", who: "ROSHIKA", col: C.roshika },
+      { say: "Good. Sit for one minute, then. You look like you have been sent on errands by a committee.", who: "SARIKA", col: C.sarika }, { say: "That is exactly what happened.", who: "ROSHIKA", col: C.roshika },
+      { say: "Here. Biscuit, tea, and your clue. No fuss.", who: "SARIKA", col: C.sarika }, { say: "'Ask the person who treats every hill like a sermon.' That has to be Joe.", who: "ROSHIKA", col: C.roshika },
+      { say: "Near the viewpoint road. There is a green sign now, before anyone complains.", who: "SARIKA", col: C.sarika }, { say: "You all know me too well.", who: "ROSHIKA", col: C.roshika },
+      { say: "Only the useful things. You like The Beatles, you notice every small detail, and you forget to give yourself an easy day when life gets crowded.", who: "SARIKA", col: C.sarika },
+      { say: "That was very accurately said for someone handing me a biscuit.", who: "ROSHIKA", col: C.roshika },
+      { say: "The biscuit is doing emotional support work. Let it.", who: "SARIKA", col: C.sarika },
+      { flag: "sarika" }, { sfx: "quest" }, { toast: "CLUE 3: Follow the green arrow to Joe" }
+    ]; return [{ say: "Take the tea with you if you like. The green arrow is by the bench.", who: "SARIKA", col: C.sarika }]; },
+    joe: function () { var f = window.G.flags; if (!f.bench) return [{ say: "Sarika said you have tea. The bench is right there; take five minutes first.", who: "JOE", col: C.joe }]; if (!f.joe) return [
+      { say: "Happy birthday, Roshika. You look like someone has been sending you in circles.", who: "JOE", col: C.joe }, { say: "They call it a clue trail. I call it cardio.", who: "ROSHIKA", col: C.roshika },
+      { say: "Fair. Your last clue is simple: go up to the viewpoint at seven and let people do something kind for you.", who: "JOE", col: C.joe }, { say: "That is not a clue. That is very direct.", who: "ROSHIKA", col: C.roshika },
+      { say: "I prefer direct. The hill is already complicated enough.", who: "JOE", col: C.joe }, { say: "You are right about that.", who: "ROSHIKA", col: C.roshika },
+      { say: "Also, before you disappear: my dad says his chamber is open whenever you want to see how things work.", who: "JOE", col: C.joe },
+      { say: "Tell him I appreciate it. But I am starting my own preparation in February, slowly and properly.", who: "ROSHIKA", col: C.roshika },
+      { say: "Fair. I will not ask again tonight.", who: "JOE", col: C.joe },
+      { say: "That is a birthday gift in itself.", who: "ROSHIKA", col: C.roshika },
+      { say: "And when you are ready, make time for the things you miss. No audience required.", who: "JOE", col: C.joe }, { say: "I'll try.", who: "ROSHIKA", col: C.roshika },
+      { say: "Trying counts. Not everything has to become useful to be worth keeping.", who: "JOE", col: C.joe },
+      { say: "You have been rehearsing that sentence, haven't you?", who: "ROSHIKA", col: C.roshika },
+      { say: "A little. It felt like a birthday sentence.", who: "JOE", col: C.joe },
+      { flag: "joe" }, { sfx: "quest" }, { toast: "CLUE 4: The viewpoint is ready" }
+    ]; return [{ say: "The viewpoint is east. The green sign is less poetic than me, but accurate.", who: "JOE", col: C.joe }]; },
+    sign: function () { return [{ say: "GREEN ARROW → VIEWPOINT / 7 PM", who: "SIGN", col: C.note }, { say: "Finally, an arrow with a destination.", who: "ROSHIKA", col: C.roshika }]; },
+    bench: function () { var f = window.G.flags; if (!f.sarika) return [{ say: "The thinking bench. Today, the thinking can wait until after tea.", who: "ROSHIKA", col: C.roshika }]; if (!f.bench) return [
+      { say: "A quiet bench, a warm cup of tea, and a postcard tucked under the saucer.", who: "ROSHIKA", col: C.roshika },
+      { say: "'For the person who carries everyone else's thoughts: you are allowed to put yours down for a minute.'", who: "NOTE", col: C.note },
+      { say: "That is unfairly accurate.", who: "ROSHIKA", col: C.roshika },
+      { say: "On the back: 'Joe has the next direction. Let him be direct for once.'", who: "NOTE", col: C.note },
+      { say: "Now that sounds like all of them.", who: "ROSHIKA", col: C.roshika },
+      { flag: "bench" }, { sfx: "quest" }, { toast: "QUIET MOMENT: Find Joe" }
+    ]; return [{ say: "The tea is almost finished. The postcard stays tucked safely in your pocket.", who: "ROSHIKA", col: C.roshika }]; },
+    shop: function () { return [{ say: "SARIKA'S GENERAL STORE — TEA, BISCUITS, AND GOOD SENSE", who: "SIGN", col: C.note }]; }
   };
-
-  /* ---------- VIEWPOINT ---------- */
   var viewpointScripts = {
-
-    cake: function () {
-      var f = window.G.flags;
-      if (!f.finaleStarted) {
-        return [
-          { say: "A cake. With your name on it. Interesting.", who: "ROSHIKA", col: C.roshi },
-          { say: "ROSHI, in candles. Someone has been planning.", who: "ROSHIKA", col: C.roshi },
-          { say: "Wait... where's everyone? And where's Nik?", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      if (!f.candles) {
-        return [
-          { sfx: "blow" },
-          { confetti: true },
-          { wait: 700 },
-          { say: "...", who: "ROSHIKA", col: C.roshi },
-          { say: "Make a wish!", who: "ASMITA", col: C.asmi },
-          { say: "I don't need one. But I made it anyway.", who: "ROSHIKA", col: C.roshi },
-          { flag: "candles" },
-          { music: "birthday" },
-          { sfx: "fanfare" },
-          { letter: true },
-          { wait: 900 },
-          { credits: true }
-        ];
-      }
-      return [
-        { say: "Best. Birthday. Ever.", who: "ROSHIKA", col: C.roshi },
-        { say: "Don't cry. Don't cry. Don't cry—", who: "ROSHIKA", col: C.roshi },
-        { say: "Too late 😭❤️", who: "CHOYING", col: C.choy }
-      ];
-    },
-
-    banner: function () {
-      var f = window.G.flags;
-      if (f.finaleStarted) {
-        return [
-          { say: "HAPPY BIRTHDAY ROSHI — hand-painted by Joe. He cried a little.", who: "ROSHIKA", col: C.roshi }
-        ];
-      }
-      return [
-        { say: "A banner. Being hidden behind it... is bad planning.", who: "ROSHIKA", col: C.roshi },
-        { say: "HAPPY BIRTHDAY ROSHI??", who: "ROSHIKA", col: C.roshi },
-        { say: "It IS my birthday today. How did they—", who: "ROSHIKA", col: C.roshi }
-      ];
-    },
-
-    /* friends, pre-cutscene (before finale trigger they're unreachable — but keep safe repeats) */
-    choying: function () {
-      return [{ say: "Shh shh shh. Nothing. We're just... standing.", who: "CHOYING", col: C.choy }];
-    },
-    thapa: function () {
-      return [{ say: "Sober. See? 💪", who: "THAPA", col: C.thapa }];
-    },
-    sarika: function () {
-      return [{ say: "Cake's in the cooler. Nobody touch it.", who: "SARIKA", col: C.sari }];
-    },
-    joe: function () {
-      return [{ say: "I've been praying all day. All day, Roshi.", who: "JOE", col: C.joe }];
-    },
-    asmita: function () {
-      return [{ say: "Outfit: approved. Timing: perfect. Me: obviously.", who: "ASMITA", col: C.asmi }];
-    },
-    nik: function () {
-      return [
-        { say: "You made it 😭❤️", who: "NIK", col: C.nik },
-        { say: "Now go blow out your candles before Choying eats them.", who: "NIK", col: C.nik }
-      ];
-    }
+    cake: function () { var f = window.G.flags; if (!f.finaleStarted) return [{ say: "A cake with 'ROSHIKA' on it. That is not subtle.", who: "ROSHIKA", col: C.roshika }]; if (!f.candles) return [{ sfx: "blow" }, { confetti: true }, { wait: 700 }, { say: "Make a wish.", who: "ASMITA", col: C.asmita }, { say: "I think I have one.", who: "ROSHIKA", col: C.roshika }, { flag: "candles" }, { music: "birthday" }, { sfx: "fanfare" }, { letter: true }, { wait: 900 }, { credits: true }]; return [{ say: "The cake is getting smaller, the lights are warm, and nobody seems in a hurry to leave.", who: "ROSHIKA", col: C.roshika }]; },
+    banner: function () { return [{ say: "HAPPY BIRTHDAY, ROSHIKA — hand-painted, slightly crooked, perfect.", who: "ROSHIKA", col: C.roshika }]; },
+    choying: function () { return [{ say: "The scooter made it up the hill. I did too. Huge day.", who: "CHOYING", col: C.choying }]; }, thapa: function () { return [{ say: "I was in charge of directions. Nobody got lost, mostly.", who: "THAPA", col: C.thapa }]; },
+    sarika: function () { return [{ say: "Cake first. Questions after.", who: "SARIKA", col: C.sarika }]; }, joe: function () { return [{ say: "Look at that view. Worth every signboard.", who: "JOE", col: C.joe }]; },
+    asmita: function () { return [{ say: "You arrived exactly when we needed you to. Obviously.", who: "ASMITA", col: C.asmita }]; }, nik: function () { return [{ say: "No pressure. Tonight is enough.", who: "NIK", col: C.nik }]; }
   };
-
-  /* ---------------------------------------------------------
-     PENDING FLAG TRIGGERS (phone events, anywhere)
-     --------------------------------------------------------- */
-  var triggers = [
-    {
-      id: "phone",
-      when: function () { var f = window.G.flags; return !!f.studied && !f.phoneShown; },
-      steps: phoneSteps
-    },
-    {
-      id: "groupchat",
-      when: function () {
-        var f = window.G.flags;
-        return !!f.choying && !!f.thapa && !!f.sarika && !!f.joe && !f.invited;
-      },
-      steps: groupSteps
-    }
-  ];
-
-  window.STORY = {
-    intro: intro,
-    objective: objective,
-    quiz: QUIZ,
-    quizResult: quizResult,
-    finale: finale,
-    letter: letter,
-    credits: credits,
-    triggers: triggers,
-    scripts: {
-      home: homeScripts,
-      street: streetScripts,
-      road: roadScripts,
-      viewpoint: viewpointScripts
-    },
-    colors: C
-  };
+  var triggers = [{ id: "phone", when: function () { var f = window.G.flags; return !!f.woke && !f.phoneShown; }, steps: phoneSteps }, { id: "groupchat", when: function () { var f = window.G.flags; return !!f.choying && !!f.thapa && !!f.sarika && !!f.joe && !!f.asmita && !f.invited; }, steps: groupSteps }];
+  window.STORY = { intro: intro, objective: objective, quiz: QUIZ, quizResult: quizResult, finale: finale, letter: letter, credits: credits, triggers: triggers, scripts: { home: homeScripts, street: streetScripts, road: roadScripts, viewpoint: viewpointScripts }, colors: C };
 })();

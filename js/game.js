@@ -847,16 +847,18 @@
 
   /* ---------------- render: HUD ---------------- */
   function renderHUD() {
-    if (G.mode === "title" || G.mode === "credits" || G.mode === "quiz" || G.mode === "letter" || G.blackBG) return;
+    /* compact objective chip — bottom-left, only during free play */
+    if (G.mode !== "play" || G.menu || G.say || G.choice || G.blackBG) return;
     var obj = STORY.objective();
-    var lines = wrapText(obj, 34);
+    var lines = wrapText(obj, 26);
     if (lines.length > 2) lines = lines.slice(0, 2);
     var maxLen = 0;
     for (var i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
-    var w = Math.min(236, (maxLen + 2) * 6 + 14), h = lines.length * 10 + 10;
-    drawBox(4, 4, w, h);
+    var w = Math.min(176, (maxLen + 2) * 6 + 14), h = lines.length * 9 + 8;
+    var x = 4, y = VH - h - 4;
+    drawBox(x, y, w, h);
     for (var j = 0; j < lines.length; j++) {
-      text("\u25b8 " + (j === 0 ? lines[j] : "  " + lines[j]), 11, 9 + j * 10, 6, j === 0 ? "#ffe9a8" : "#c9c9e8");
+      text((j === 0 ? "\u25b8 " : "  ") + lines[j], x + 7, y + 6 + j * 9, 6, j === 0 ? "#ffe9a8" : "#c9c9e8");
     }
   }
 
@@ -867,11 +869,11 @@
     if (G.mode === "title" || G.mode === "credits" || G.mode === "letter" ||
         G.mode === "quiz" || G.mode === "menu") return;
     var a = t.t > 3 ? (3.6 - t.t) / 0.6 : 1;
-    var lines = wrapText(t.text, 36);
+    var lines = wrapText(t.text, 21);
     if (lines.length > 3) lines = lines.slice(0, 3);
     var maxLen = 0;
     for (var i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
-    var w = Math.min(236, maxLen * 6 + 18), h = lines.length * 10 + 12;
+    var w = Math.min(156, maxLen * 6 + 18), h = lines.length * 10 + 12;
     var x = Math.max(2, Math.round((VW - w) / 2)), y = 38;
     ctx.globalAlpha = a;
     drawBox(x, y, w, h);
@@ -967,19 +969,21 @@
     text("TASK LIST", 120, 16, 8, "#ffe9a8", "center");
     var f = G.flags;
     var tasks = [
-      ["Mock test done", f.studied],
-      ["Choying met", f.choying],
-      ["Thapa survived", f.thapa],
-      ["Supplies bought", f.sarika],
-      ["Joe dodged", f.joe],
-      ["Phone checked", f.invited],
+      ["Guitar clue found", f.woke],
+      ["Choying's clue", f.choying],
+      ["Thapa's clue", f.thapa],
+      ["Sarika's clue", f.sarika],
+      ["Postcard read", f.bench],
+      ["Joe's direction", f.joe],
+      ["Asmita's envelope", f.asmita],
+      ["Viewpoint invite", f.invited],
       ["Viewpoint reached", f.finaleStarted],
       ["Candles blown", f.candles]
     ];
     for (var i = 0; i < tasks.length; i++) {
       var done = tasks[i][1];
-      text(done ? "\u2713" : "\u25cb", 22, 34 + i * 11, 6, done ? "#8ef0a8" : "#8f8fbf");
-      text(tasks[i][0], 36, 34 + i * 11, 6, done ? "#e8e8f4" : "#8f8fbf");
+      text(done ? "\u2713" : "\u25cb", 22, 28 + i * 9, 6, done ? "#8ef0a8" : "#8f8fbf");
+      text(tasks[i][0], 36, 28 + i * 9, 6, done ? "#e8e8f4" : "#8f8fbf");
     }
     text("ARROWS/WASD: move \u00b7 Z: talk", 22, 126, 6, "#9c9cc8");
     text("SHIFT: run \u00b7 X: close", 22, 137, 6, "#9c9cc8");

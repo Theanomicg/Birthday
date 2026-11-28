@@ -1,19 +1,17 @@
 # ROSHIKA: The Birthday Quest
 
-A surprise 8-bit birthday adventure — a gift from Nik 💝
+A small 8-bit birthday adventure — a gift from Nik.
 
-An Emerald/FireRed-style mini RPG: study for a mock test, run errands through
-Development Area, dodge Choying's emotional damage, survive Thapa's bike, and
-follow a mysterious group chat to the viewpoint… where a birthday surprise is
-waiting.
+Follow a signposted clue trail through Development Area, reconnect with
+Roshika's guitar and Beatles records, and make your way to a birthday surprise
+at the Gangtok viewpoint.
 
 ## Play
 
-Just open **`index.html`** in any modern browser (double-click it — no install,
-no build step, works offline except for the pixel font).
+Open `index.html` in a modern browser. There is no build step and all game
+assets are local, so it is ready for GitHub Pages at:
 
-It's also GitHub Pages ready: every path is relative, so enabling
-Pages on this repo plays it at `https://theanomicg.github.io/Birthday/`.
+`https://theanomicg.github.io/Birthday/`
 
 ## Controls
 
@@ -21,48 +19,30 @@ Pages on this repo plays it at `https://theanomicg.github.io/Birthday/`.
 | --- | --- |
 | Arrow keys / WASD | Move |
 | Z / Enter / Space | Talk, confirm, advance dialogue |
-| X / Esc | Task list menu |
+| X / Esc | Task list |
 | Shift | Run |
 
-~15 minutes end to end. Choices don't lock you out of anything — this is a
-flowing story, not a collector game.
+The complete trail takes about 10–12 minutes. Choices do not lock players out
+of the story.
 
-## Adding real songs (drop-in slots)
+## Music
 
-The game ships with built-in chiptune music, and has two slots where real
-audio files take over automatically the moment they exist:
+The game includes lightweight built-in chiptune music. Optional local tracks
+can replace it automatically:
 
-```
+```text
 music/
-  cozy.mp3      → replaces the exploration theme
-  birthday.mp3  → replaces the happy-birthday finale song
+  cozy.mp3      exploration theme
+  birthday.mp3  finale theme
 ```
 
-`.mp3`, `.ogg`, `.m4a`, or `.wav` all work (first format found wins).
-Drop a file in `music/` named `cozy` or `birthday` and it plays instead of
-the chiptune — no code changes needed. If the file is missing, the built-in
-track plays, so nothing breaks.
+`.mp3`, `.ogg`, `.m4a`, and `.wav` are supported. If the files are absent, the
+built-in music plays instead.
 
-## Project layout
+## Development
 
-```
-index.html          entry point
-css/style.css       page + letter styling
-js/game.js          engine: loop, movement, dialogue VM, quiz, cutscenes, render
-js/story.js         all dialogue, quests, Nik's letter, credits
-js/maps.js          world maps (ASCII tiles), NPCs, warps, triggers
-js/audio.js         chiptune synth + drop-in music slots
-js/tileset.js       generated tile manifest
-js/sprites.js       generated sprite manifest
-assets/tiles/       16×16 tileset PNG
-assets/sprites/     16×24 walking sprites (8 characters)
-tools/              Python generators for the pixel art + invariant checker
-music/              drop your songs here
-```
+Run `node tools/check.js` to validate maps and story scripts. Pixel art can be
+regenerated with `python tools/gen_tiles.py` and `python tools/gen_sprites.py`
+(Pillow required).
 
-Regenerate art with `python tools/gen_tiles.py` and `python tools/gen_sprites.py`
-(requires Pillow). Validate maps/story with `node tools/check.js`.
-
-## Made with ❤️
-
-Happy birthday, Roshi — from Nik.
+Happy birthday, Roshika — from Nik.

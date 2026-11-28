@@ -548,6 +548,27 @@ SHELF = [
     "ffffffffffffffff",
 ]
 
+# A warm acoustic guitar on a stand.  It uses the indoor floor as its backdrop
+# so it belongs naturally in Roshika's room rather than floating on grass.
+GUITAR = [
+    "LLLLLLLLLLLLLLLL",
+    "LLLLLLLZZLLLLLLL",
+    "LLLLLLZ33ZLLLLLL",
+    "LLLLLLZ33ZLLLLLL",
+    "LLLLLLLZZLLLLLLL",
+    "LLLLLLLZZLLLLLLL",
+    "LLLLLLZZZZLLLLLL",
+    "LLLLLZ3333ZLLLLL",
+    "LLLLZ333333ZLLLL",
+    "LLLLZ33KK33ZLLLL",
+    "LLLLZ333333ZLLLL",
+    "LLLLLZ3333ZLLLLL",
+    "LLLLLLZZZZLLLLLL",
+    "LLLLLLLZZLLLLLLL",
+    "LLLLLLZZZZLLLLLL",
+    "LLLLLLLLLLLLLLLL",
+]
+
 COUNTER = [
     "FFFFFFFFFFFFFFFF",
     "ffffffffffffffff",
@@ -883,6 +904,7 @@ TILES = {
     "bed_b": BED_B,
     "table": TABLE,
     "shelf": SHELF,
+    "guitar": GUITAR,
     "counter": COUNTER,
     "counter_top": COUNTER_TOP,
     "meds": MEDS,

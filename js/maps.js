@@ -15,34 +15,33 @@
 
   window.MAPS = {
 
-    /* ---------------- Roshika's room (16 x 12) ---------------- */
+    /* ---------------- Roshika's room (12 x 10, cosy and lived-in) ---------------- */
     home: {
       name: "Roshika's Room",
-      w: 16, h: 12,
+      w: 12, h: 10,
       tiles: [
-        "IIIIIIIINIIIIIII",
-        "If[fffffffffTfHI",
-        "If]ffffffffffffI",
-        "IffffffffffffffI",
-        "IffffffffffffffI",
-        "IfffffggggfffffI",
-        "IfffffggggfffffI",
-        "IffffffffffffffI",
-        "IffffffffffffffI",
-        "IffffffffffffffI",
-        "IffffffffffffffI",
-        "IIIIIIIIDIIIIIII"
+        "IIIIINIIIIII",
+        "If[ffffTqfHI",
+        "If]ffffffffI",
+        "IfffffggfffI",
+        "IfffffggfffI",
+        "IffffffffffI",
+        "IffffffffffI",
+        "IffffffffffI",
+        "IffffffffffI",
+        "IIIIIIDIIIII"
       ],
       npcs: [],
       hotspots: [
-        { x: 12, y: 1, id: "table" },
+        { x: 7,  y: 1, id: "table" },
         { x: 2,  y: 1, id: "bed" },
         { x: 2,  y: 2, id: "bed" },
-        { x: 14, y: 1, id: "shelf" },
-        { x: 8,  y: 0, id: "window" }
+        { x: 10, y: 1, id: "shelf" },
+        { x: 8,  y: 1, id: "guitar" },
+        { x: 5,  y: 0, id: "window" }
       ],
       warps: [
-        { x: 8, y: 11, to: "street", tx: 4, ty: 5, dir: "down" }
+        { x: 6, y: 9, to: "street", tx: 4, ty: 5, dir: "down" }
       ],
       triggers: [],
       spawn: { x: 2, y: 3, dir: "up" }
@@ -58,12 +57,12 @@
         "..RRRRRR..RRRRRR..RRRRR.",
         "..EEEEEE..EEEEEE..EEEEE.",
         "..WWDWNW..WNWDWN..WNWDW.",
-        "....:...p...:S..p..V:...",
+        "....:...p...:S..p...:V..",
         "::::::::::::::::::::::::",
         "::::::::::::::::::::::::",
         "..12........:....*......",
         "..34........:...........",
-        "............:...........",
+        ".........S..:...........",
         ".....K......:...........",
         "............:...........",
         "............:..*...*....",
@@ -73,6 +72,7 @@
         "............:..........."
       ],
       npcs: [
+        { id: "asmita",  sprite: "asmita",  x: 10, y: 6,  dir: "down"  },
         { id: "choying", sprite: "choying", x: 19, y: 6,  dir: "down"  },
         { id: "thapa",   sprite: "thapa",   x: 5,  y: 10, dir: "down"  },
         { id: "aunty",   sprite: "aunty",   x: 14, y: 12, dir: "down"  }
@@ -81,11 +81,12 @@
         { x: 12, y: 4, id: "asmita_door" },
         { x: 20, y: 4, id: "choying_door" },
         { x: 13, y: 5, id: "sign" },
-        { x: 19, y: 5, id: "scooter" },
+        { x: 21, y: 5, id: "scooter" },
+        { x: 9,  y: 10, id: "route_sign" },
         { x: 4,  y: 4, id: "home_door" }
       ],
       warps: [
-        { x: 4,  y: 4,  to: "home",     tx: 8, ty: 10, dir: "up"    },
+        { x: 4,  y: 4,  to: "home",     tx: 6, ty: 8, dir: "up"    },
         { x: 12, y: 17, to: "road",     tx: 1, ty: 9,  dir: "right" }
       ],
       triggers: [],
@@ -186,7 +187,7 @@
     "W": "wall", "R": "roof", "E": "roofedge", "N": "window", "D": "door",
     "1": "tree_tl", "2": "tree_tr", "3": "tree_bl", "4": "tree_br",
     "F": "fence", "L": "bench", "S": "sign", "O": "rock",
-    "f": "floor", "I": "iwall", "[": "bed_t", "]": "bed_b",
+    "f": "floor", "I": "iwall", "[": "bed_t", "]": "bed_b", "q": "guitar",
     "T": "table", "H": "shelf", "C": "counter", "M": "meds", "g": "rug",
     "V": "scooter", "K": "bike", "X": "cake",
     "a": "balloon_r", "e": "balloon_b", "o": "balloon_y",
@@ -194,5 +195,5 @@
   };
 
   /* solid tiles */
-  window.SOLID = "WREN1234FLOS[]THCMXaeozwhpKV";
+  window.SOLID = "WREN1234FLOS[]THCMXaeozwhpKVq";
 })();
