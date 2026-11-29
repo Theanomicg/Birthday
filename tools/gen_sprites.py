@@ -263,8 +263,8 @@ def body_side(style, opts):
 CHARS = {
     "roshika": dict(
         hair_style="normal",
-        pal=pal(DARK_HAIR, BROWN_SKIN, (58, 56, 66), (40, 38, 48),
-                (34, 34, 40), (24, 24, 30), (16, 16, 20),
+        pal=pal(DARK_HAIR, BROWN_SKIN, (190, 78, 121), (143, 52, 86),
+                (28, 28, 34), (18, 18, 24), (12, 12, 16),
                 (214, 218, 224), (170, 176, 184), (255, 255, 255)),
         style="pants",
         opts=dict(has_watch=True),
