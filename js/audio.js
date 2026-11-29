@@ -147,6 +147,7 @@
     ready: false,
     cur: null,          // {name, kind:'chiptune'|'ext', audio}
     timer: null,
+    musicNodes: [],     // queued chiptune oscillators; stopped when tracks change
     loopStart: 0,       // ctx time when current loop pass started
     ext: {},            // name -> HTMLAudioElement (loaded) | null (missing)
     _lastBlip: 0
@@ -241,6 +242,7 @@
         g.gain.linearRampToValueAtTime(0.0001, t + dur);
         osc.connect(g); g.connect(A.musicG);
         osc.start(t); osc.stop(t + dur + 0.05);
+        A.musicNodes.push(osc);
       });
     });
   }
@@ -263,6 +265,12 @@
 
   function stopAll() {
     if (A.timer) { clearInterval(A.timer); A.timer = null; }
+    /* Clearing the interval alone leaves already scheduled Web Audio notes alive.
+       Stop them explicitly so a new MP3 never overlaps the previous chiptune. */
+    for (var i = 0; i < A.musicNodes.length; i++) {
+      try { A.musicNodes[i].stop(); } catch (e) {}
+    }
+    A.musicNodes = [];
     if (A.cur && A.cur.kind === "ext" && A.cur.audio) {
       try { A.cur.audio.pause(); A.cur.audio.currentTime = 0; } catch (e) {}
     }
