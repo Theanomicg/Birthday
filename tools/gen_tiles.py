@@ -376,23 +376,19 @@ FENCE = [
     "................",
 ]
 
-BENCH = [
-    "................",
-    "................",
-    "....ZZZZZZZZ....",
-    "...ZFFFFFFFFZ...",
-    "...ZFFFFFFFFZ...",
-    "....ZZZZZZZZ....",
-    "....ZFFFFFFZ....",
-    "....ZZZZZZZZ....",
-    "...ZFFFFFFFFZ...",
-    "...ZFFFFFFFFZ...",
-    "....ZZZZZZZZ....",
-    "....ZFFZZFFZ....",
-    "....ZFF..FFZ....",
-    "...ZZZZ..ZZZZ...",
-    "...ZZZZ..ZZZZ...",
-    "................",
+# A two-tile-wide wooden park bench.  Keeping each half separate gives the
+# viewpoint a proper place to sit, rather than a chair-sized prop.
+BENCH_L = [
+    "................", "................", ".....ZZZZZZZZZZZ", "....ZFFFFFFFFFFF",
+    "....ZFFFFFFFFFFF", ".....ZZZZZZZZZZZ", "................", "....ZZZZZZZZZZZZ",
+    "...ZFFFFFFFFFFFF", "...ZFFFFFFFFFFFF", "...ZZZZZZZZZZZZZ", "....ZZZ.........",
+    "....ZZZ.........", "...ZZZZ.........", "...ZZZZ.........", "................",
+]
+BENCH_R = [
+    "................", "................", "ZZZZZZZZZZZ.....", "FFFFFFFFFFFZ....",
+    "FFFFFFFFFFFZ....", "ZZZZZZZZZZZ.....", "................", "ZZZZZZZZZZZZ....",
+    "FFFFFFFFFFFFZ...", "FFFFFFFFFFFFZ...", "ZZZZZZZZZZZZZ...", ".........ZZZ....",
+    ".........ZZZ....", ".........ZZZZ...", ".........ZZZZ...", "................",
 ]
 
 SIGN = [
@@ -899,7 +895,8 @@ TILES = {
     "tree_bl": TREE_BL,
     "tree_br": TREE_BR,
     "fence": FENCE,
-    "bench": BENCH,
+    "bench_left": BENCH_L,
+    "bench_right": BENCH_R,
     "sign": SIGN,
     "rock": ROCK,
     "floor": FLOOR,

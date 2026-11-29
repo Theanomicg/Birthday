@@ -4,7 +4,7 @@
      . grass   , tallgrass  : path    ; dirt    * flowers
      W wall    R roof       E edge    N window  D door
      1 2 3 4   trees (2x2: 12 / 34)
-     F fence   L bench      S sign    O rock
+     F fence   L/l bench    S sign    O rock
      f floor   I iwall      [ bed_t   ] bed_b
      T table   H shelf      C counter M meds    g rug
      V scooter K bike       X cake    a/e/o balloons
@@ -111,7 +111,7 @@
         "==========================",
         "::::::::::::::::::::::::::",
         "..............S....K......",
-        "................L.........",
+        "................Ll........",
         ".........*........*.......",
         "......................12..",
         "......................34.."
@@ -187,7 +187,7 @@
     ".": "grass", ",": "tallgrass", ":": "path", ";": "dirt", "*": "flowers",
     "W": "wall", "R": "roof", "E": "roofedge", "N": "window", "D": "door",
     "1": "tree_tl", "2": "tree_tr", "3": "tree_bl", "4": "tree_br",
-    "F": "fence", "L": "bench", "S": "sign", "O": "rock",
+    "F": "fence", "L": "bench_left", "l": "bench_right", "S": "sign", "O": "rock",
     "f": "floor", "I": "iwall", "[": "bed_t", "]": "bed_b", "q": "guitar",
     "T": "table", "H": "shelf", "P": "photo_wall", "C": "counter", "M": "meds", "g": "rug",
     "V": "scooter", "K": "bike", "X": "cake",
@@ -196,5 +196,5 @@
   };
 
   /* solid tiles */
-  window.SOLID = "WREN1234FLOS[]THPCMXaeozwhpKVq";
+  window.SOLID = "WREN1234FLOSl[]THPCMXaeozwhpKVq";
 })();
