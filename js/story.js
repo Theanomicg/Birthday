@@ -24,13 +24,15 @@
     { say: "The judicial-services notebooks are still closed.", who: "" },
     { say: "Mid-February is when Roshika promised herself she would begin.", who: "" },
     { say: "Today is for being twenty-something, a little lost, and celebrated.", who: "" }, { wait: 500 },
-    { say: "Somewhere in town, a small plan is already in motion — built out of the people who make this place feel like home.", who: "" },
+    { say: "Somewhere in town, a small plan is already in motion.", who: "" },
+    { say: "It is made by the people who make this place feel like home.", who: "" },
     { fn: function () { window.G.blackBG = false; window.G.fadeA = 1; } }, { fade: { from: 1, to: 0, dur: 700 } }, { music: "home" }
   ];
 
   function phoneSteps() { return [
     { sfx: "phone" }, { say: "New message", who: "PHONE", col: C.phone }, { say: "Happy birthday, Roshika.", who: "NIK", col: C.nik },
-    { say: "Thank you. You remembered before I had coffee.", who: "ROSHIKA", col: C.roshika }, { say: "Of course I remembered. Also: no law notes today.", who: "NIK", col: C.nik },
+    { say: "Thank you. You remembered before I had coffee.", who: "ROSHIKA", col: C.roshika }, { say: "Happy birthday, baby.", who: "NIK", col: C.nik },
+    { say: "Also: no law notes today.", who: "NIK", col: C.nik },
     { say: "They are not law notes. They are a very intimidating empty notebook.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February. That was the deal. Today, take a proper day off.", who: "NIK", col: C.nik },
     { say: "Fine. One day off.", who: "ROSHIKA", col: C.roshika }, { say: "Good. Start with the yellow arrow outside. Trust the process.", who: "NIK", col: C.nik },
     { say: "That sounds suspiciously like a plan.", who: "ROSHIKA", col: C.roshika }, { say: "Maybe. Go see Choying.", who: "NIK", col: C.nik },
@@ -41,7 +43,7 @@
     { say: "Clue trail complete. Viewpoint, 7 PM. Come alone, Roshika.", who: "ASMITA", col: C.asmita }, { say: "And please follow the signs. We made them for a reason.", who: "SARIKA", col: C.sarika },
     { say: "The signs are actually very good.", who: "THAPA", col: C.thapa }, { say: "They are extremely obvious.", who: "JOE", col: C.joe },
     { say: "I have many questions.", who: "ROSHIKA", col: C.roshika }, { say: "Save them for the hill. And bring your brave face.", who: "NIK", col: C.nik },
-    { flag: "invited" }, { music: "eve" }, { toast: "OBJECTIVE: Head EAST to the viewpoint" }
+    { flag: "invited" }, { music: "cozy" }, { toast: "OBJECTIVE: Head EAST to the viewpoint" }
   ]; }
 
   var QUIZ = { law: { title: "THE QUIET-ROOM QUIZ", pass: 3, qs: [
@@ -49,7 +51,7 @@
     { q: "Which small thing can make an ordinary day feel like home?", opts: ["A timetable", "A familiar voice", "A courtroom", "A speech"], a: 1, ok: "Exactly. The small things count.", no: "A familiar voice. The small things count." },
     { q: "When does Roshika begin judicial-services preparation?", opts: ["Tomorrow", "Tonight", "Mid-February 2027", "Never"], a: 2, ok: "Correct. The calendar is not a moral failure.", no: "Mid-February 2027. Today is off-duty." },
     { q: "The best birthday instruction is...", opts: ["Do everything perfectly", "Answer every message", "Take the day as it comes", "Make a five-year plan"], a: 2, ok: "Correct. Very difficult. Very necessary.", no: "Take the day as it comes." },
-    { q: "What does a good friend bring to a clue trail?", opts: ["Pressure", "A clue", "A lecture", "A spreadsheet"], a: 1, ok: "A clue. Ideally not in Comic Sans.", no: "A clue. The rest can wait." }
+    { q: "When a birthday plan gets suspiciously organised, Roshika should...", opts: ["Enjoy it", "Start a court case", "Hide under the blanket", "Make a timetable"], a: 0, ok: "Correct. Let people be kind to you.", no: "Enjoy it. Let people be kind to you." }
   ] } };
   function quizResult(score) { return [
     { say: score + "/5.", who: "ROSHIKA", col: C.roshika }, { say: score >= 4 ? "You still remember more than you think." : "Not perfect. Still yours.", who: "ROSHIKA", col: C.roshika },
@@ -78,7 +80,7 @@
   var credits = ["ROSHIKA: THE BIRTHDAY QUEST", "", "a gift from Nik", "", "--------------------------------", "", "CAST", "", "ROSHIKA ... herself", "NIK ... the surprise", "CHOYING ... the yellow scooter", "THAPA ... keeper of the second clue", "SARIKA ... paper-clue specialist", "JOE ... the viewpoint lookout", "ASMITA ... the organiser", "AUNTY ... neighbourhood wisdom", "", "--------------------------------", "", "Made with ❤️ by Nik", "30 November 2026", "", "HAPPY BIRTHDAY, ROSHIKA", "", "", "press ENTER to play again"];
 
   var homeScripts = {
-    table: function () { var f = window.G.flags; if (!f.woke) return [{ say: "An empty notebook, a February calendar page, and a folded birthday card.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February is for preparation. Today is not for proving anything.", who: "ROSHIKA", col: C.roshika }, { say: "The card says: 'Four people, four little clues. Start where the scooter is yellow.'", who: "NOTE", col: C.note }, { say: "There is a tiny quiz at the bottom. Nik, obviously.", who: "ROSHIKA", col: C.roshika }, { quiz: "law" }]; return [{ say: "The desk can wait. The February calendar has not moved.", who: "ROSHIKA", col: C.roshika }]; },
+    table: function () { var f = window.G.flags; if (!f.woke) return [{ say: "An empty notebook, a February calendar page, and a folded birthday card.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February is for preparation. Today is not for proving anything.", who: "ROSHIKA", col: C.roshika }, { say: "The card says: 'Four people, four little clues. Start where the scooter is yellow.'", who: "NOTE", col: C.note }, { say: "There is a tiny quiz at the bottom of the card. Very Nik.", who: "ROSHIKA", col: C.roshika }, { quiz: "law" }]; return [{ say: "The desk can wait. The February calendar has not moved.", who: "ROSHIKA", col: C.roshika }]; },
     bed: function () { return [{ say: "The bed makes a convincing case for staying in.", who: "ROSHIKA", col: C.roshika }]; },
     shelf: function () { return [{ say: "Beatles CDs, a tangled charger, and one photo that should probably be framed properly.", who: "ROSHIKA", col: C.roshika }, { say: "A good shelf: slightly chaotic, but familiar.", who: "ROSHIKA", col: C.roshika }]; },
     guitar: function () { var f = window.G.flags; if (!f.woke) return [
@@ -129,7 +131,7 @@
     home_door: function () { return [{ say: "The cosy little room can wait. There is a clue trail outside.", who: "ROSHIKA", col: C.roshika }]; },
     sign: function () { return [{ say: "YELLOW ARROW → CHOYING'S SCOOTER", who: "SIGN", col: C.note }, { say: "At least somebody made this easy.", who: "ROSHIKA", col: C.roshika }]; },
     route_sign: function () { return [{ say: "BLUE ARROW ↓ GANGTOK ROAD / SARIKA'S SHOP", who: "SIGN", col: C.note }]; },
-    scooter: function () { return [{ say: "Choying's yellow scooter. Visible, parked, and not hidden behind him.", who: "ROSHIKA", col: C.roshika }]; }
+    scooter: function () { return [{ say: "Choying's yellow scooty. It shines brighter than the sun itself.", who: "ROSHIKA", col: C.roshika }]; }
   };
   var roadScripts = {
     sarika: function () { var f = window.G.flags; if (!f.sarika) return [
@@ -137,7 +139,7 @@
       { say: "Good. Sit for one minute, then. You look like you have been sent on errands by a committee.", who: "SARIKA", col: C.sarika }, { say: "That is exactly what happened.", who: "ROSHIKA", col: C.roshika },
       { say: "Here. Biscuit, tea, and your clue. No fuss.", who: "SARIKA", col: C.sarika }, { say: "'Ask the person who treats every hill like a sermon.' That has to be Joe.", who: "ROSHIKA", col: C.roshika },
       { say: "Near the viewpoint road. There is a green sign now, before anyone complains.", who: "SARIKA", col: C.sarika }, { say: "You all know me too well.", who: "ROSHIKA", col: C.roshika },
-      { say: "Only the useful things. You like The Beatles, you notice every small detail, and you forget to give yourself an easy day when life gets crowded.", who: "SARIKA", col: C.sarika },
+      { say: "Only the obvious things: you love The Beatles, notice every small detail, and rarely give yourself an easy day when life gets crowded.", who: "SARIKA", col: C.sarika },
       { say: "That was very accurately said for someone handing me a biscuit.", who: "ROSHIKA", col: C.roshika },
       { say: "The biscuit is doing emotional support work. Let it.", who: "SARIKA", col: C.sarika },
       { flag: "sarika" }, { sfx: "quest" }, { toast: "CLUE 3: Follow the green arrow to Joe" }

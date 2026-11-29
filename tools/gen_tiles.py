@@ -665,38 +665,22 @@ SCOOTER = [
 
 
 def _bike():
-    """Readable bicycle: two ring wheels + a proper diamond frame."""
+    """Readable motorbike: two tyres, body, seat, tank and handlebar."""
     g = [["."] * 16 for _ in range(16)]
-
-    def line(x0, y0, x1, y1, ch):
-        steps = max(abs(x1 - x0), abs(y1 - y0), 1)
-        for i in range(steps + 1):
-            x = round(x0 + (x1 - x0) * i / steps)
-            y = round(y0 + (y1 - y0) * i / steps)
-            if 0 <= x < 16 and 0 <= y < 16:
-                g[y][x] = ch
-
-    def ring(cx, cy, r):
-        for y in range(16):
-            for x in range(16):
-                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-                if abs(d - r) < 0.62:
+    for cx in (3, 12):
+        for y in range(8, 16):
+            for x in range(max(0, cx - 3), min(16, cx + 4)):
+                d = ((x - cx) ** 2 + (y - 12) ** 2) ** 0.5
+                if 2.1 < d < 3.5:
                     g[y][x] = "K"
-
-    ring(3.5, 12, 3.4)    # rear wheel
-    ring(12.5, 12, 3.4)   # front wheel
-    # diamond frame
-    line(3, 12, 7, 12, "K")    # chainstay
-    line(5, 7, 7, 12, "K")     # seat tube
-    line(5, 7, 11, 7, "K")     # top tube
-    line(11, 7, 7, 12, "K")    # down tube
-    line(11, 7, 12, 12, "K")   # fork
-    line(3, 12, 5, 7, "K")     # seat stay
-    line(4, 6, 6, 6, "K")      # saddle
-    line(10, 5, 13, 5, "K")    # handlebar
-    line(11, 5, 11, 7, "K")    # stem
-    g[12][3] = "9"             # hubs
-    g[12][12] = "9"
+        g[12][cx] = "9"
+    for y, x0, x1, ch in ((6, 5, 9, "K"), (7, 4, 11, "7"), (8, 5, 12, "8"),
+                           (9, 5, 12, "8"), (10, 6, 11, "7"), (5, 10, 12, "K")):
+        for x in range(x0, x1 + 1): g[y][x] = ch
+    g[6][5] = g[6][6] = "K"      # seat
+    g[5][11] = g[5][12] = "K"    # handlebar
+    g[6][12] = g[7][12] = "K"    # front fork
+    g[8][10] = "3"               # headlight
     return ["".join(r) for r in g]
 
 

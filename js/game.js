@@ -8,7 +8,7 @@
   var TILE = 16, VW = 240, VH = 160;
   var DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var DIR_BASE = { down: 0, up: 2, left: 4, right: 6 };
-  var STEP_WALK = 0.17, STEP_RUN = 0.10;
+  var STEP_WALK = 0.21, STEP_RUN = 0.13;
   var TYPE_SPEED = 45; /* chars per second */
 
   var canvas = document.getElementById("screen");
@@ -218,7 +218,7 @@
   function mapMusic() {
     var f = G.flags;
     if (G.map === "home") return "home";
-    if (G.map === "viewpoint") return f.candles ? "birthday" : "eve";
+    if (G.map === "viewpoint") return f.candles ? "birthday" : "cozy";
     return f.invited ? "eve" : "cozy";
   }
 
@@ -850,12 +850,13 @@
     /* compact objective chip — bottom-left, only during free play */
     if (G.mode !== "play" || G.menu || G.say || G.choice || G.blackBG) return;
     var obj = STORY.objective();
-    var lines = wrapText(obj, 26);
-    if (lines.length > 2) lines = lines.slice(0, 2);
+    /* Keep the task card out of the room's desk and doorway. */
+    var lines = wrapText(obj, 14);
+    if (lines.length > 3) lines = lines.slice(0, 3);
     var maxLen = 0;
     for (var i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
-    var w = Math.min(176, (maxLen + 2) * 6 + 14), h = lines.length * 9 + 8;
-    var x = 4, y = VH - h - 4;
+    var w = Math.min(104, (maxLen + 2) * 6 + 14), h = lines.length * 9 + 8;
+    var x = 4, y = 4;
     drawBox(x, y, w, h);
     for (var j = 0; j < lines.length; j++) {
       text((j === 0 ? "\u25b8 " : "  ") + lines[j], x + 7, y + 6 + j * 9, 6, j === 0 ? "#ffe9a8" : "#c9c9e8");
