@@ -30,9 +30,8 @@
   ];
 
   function phoneSteps() { return [
-    { sfx: "phone" }, { say: "New message", who: "PHONE", col: C.phone }, { say: "Happy birthday, Roshika.", who: "NIK", col: C.nik },
-    { say: "Thank you. You remembered before I had coffee.", who: "ROSHIKA", col: C.roshika }, { say: "Happy birthday, baby.", who: "NIK", col: C.nik },
-    { say: "Also: no law notes today.", who: "NIK", col: C.nik },
+    { sfx: "phone" }, { say: "New message", who: "PHONE", col: C.phone }, { say: "Happy birthday, baby.", who: "NIK", col: C.nik },
+    { say: "Thank you. You remembered before I had coffee.", who: "ROSHIKA", col: C.roshika }, { say: "Also: no law notes today.", who: "NIK", col: C.nik },
     { say: "They are not law notes. They are a very intimidating empty notebook.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February. That was the deal. Today, take a proper day off.", who: "NIK", col: C.nik },
     { say: "Fine. One day off.", who: "ROSHIKA", col: C.roshika }, { say: "Good. Start with the yellow arrow outside. Trust the process.", who: "NIK", col: C.nik },
     { say: "That sounds suspiciously like a plan.", who: "ROSHIKA", col: C.roshika }, { say: "Maybe. Go see Choying.", who: "NIK", col: C.nik },
