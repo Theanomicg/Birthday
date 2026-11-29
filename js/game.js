@@ -843,6 +843,22 @@
       ctx.fillStyle = "rgba(24,18,66,0.30)";
       ctx.fillRect(0, 0, VW, VH);
     }
+    if (G.map === "viewpoint" && G.flags.invited) renderViewpointMist(now);
+  }
+
+  /* A little evening mist makes the viewpoint feel lived-in without obscuring play. */
+  function renderViewpointMist(now) {
+    var drift = (now / 65) % (VW + 72);
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = "#e6eaff";
+    for (var i = 0; i < 3; i++) {
+      var x = ((drift + i * 88) % (VW + 72)) - 36;
+      var y = 16 + i * 31;
+      ctx.fillRect(Math.round(x), y, 46, 2);
+      ctx.fillRect(Math.round(x + 8), y + 2, 30, 1);
+    }
+    ctx.restore();
   }
 
   /* ---------------- render: HUD ---------------- */

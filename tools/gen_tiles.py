@@ -569,6 +569,26 @@ GUITAR = [
     "LLLLLLLLLLLLLLLL",
 ]
 
+# Two tiny framed memories on the wall: deliberately small, so the room stays cosy.
+PHOTO_WALL = [
+    "NNNNNNNNNNNNNNNN",
+    "NNZZZZNNZZZZNNNN",
+    "NNZ115NNZ234NNNN",
+    "NNZ115NNZ234NNNN",
+    "NNZZZZNNZZZZNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNZZZZZZZZNNNNN",
+    "NNNZP5P66PZNNNNN",
+    "NNNZP5P66PZNNNNN",
+    "NNNZZZZZZZZNNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNNNNNNNNNNNNNN",
+    "NNNNNNNNNNNNNNNN",
+]
+
 COUNTER = [
     "FFFFFFFFFFFFFFFF",
     "ffffffffffffffff",
@@ -889,6 +909,7 @@ TILES = {
     "table": TABLE,
     "shelf": SHELF,
     "guitar": GUITAR,
+    "photo_wall": PHOTO_WALL,
     "counter": COUNTER,
     "counter_top": COUNTER_TOP,
     "meds": MEDS,

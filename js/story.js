@@ -15,6 +15,7 @@
     if (!f.invited) return "Check your phone";
     if (!f.finaleStarted) return "Follow the signs EAST to the viewpoint";
     if (!f.candles) return "Make a wish at the cake";
+    if (f.candles) return "Talk to Nik when you're ready";
     return "Happy birthday, Roshika.";
   }
 
@@ -82,6 +83,7 @@
     table: function () { var f = window.G.flags; if (!f.woke) return [{ say: "An empty notebook, a February calendar page, and a folded birthday card.", who: "ROSHIKA", col: C.roshika }, { say: "Mid-February is for preparation. Today is not for proving anything.", who: "ROSHIKA", col: C.roshika }, { say: "The card says: 'Four people, four little clues. Start where the scooter is yellow.'", who: "NOTE", col: C.note }, { say: "There is a tiny quiz at the bottom of the card. Very Nik.", who: "ROSHIKA", col: C.roshika }, { quiz: "law" }]; return [{ say: "The desk can wait. The February calendar has not moved.", who: "ROSHIKA", col: C.roshika }]; },
     bed: function () { return [{ say: "The bed makes a convincing case for staying in.", who: "ROSHIKA", col: C.roshika }]; },
     shelf: function () { return [{ say: "Beatles CDs, a tangled charger, and one photo that should probably be framed properly.", who: "ROSHIKA", col: C.roshika }, { say: "A good shelf: slightly chaotic, but familiar.", who: "ROSHIKA", col: C.roshika }]; },
+    photos: function () { return [{ say: "A tiny photo wall: familiar faces, familiar hills, and a few good days worth keeping.", who: "ROSHIKA", col: C.roshika }]; },
     guitar: function () { var f = window.G.flags; if (!f.woke) return [
       { say: "My guitar. Slightly out of tune, but still mine.", who: "ROSHIKA", col: C.roshika }, { say: "Maybe I'll pick it up again soon.", who: "ROSHIKA", col: C.roshika }
     ]; return [{ say: "The guitar is still there, waiting without any drama.", who: "ROSHIKA", col: C.roshika }]; },
@@ -170,11 +172,11 @@
     shop: function () { return [{ say: "SARIKA'S GENERAL STORE — TEA, BISCUITS, AND GOOD SENSE", who: "SIGN", col: C.note }]; }
   };
   var viewpointScripts = {
-    cake: function () { var f = window.G.flags; if (!f.finaleStarted) return [{ say: "A cake with 'ROSHIKA' on it. That is not subtle.", who: "ROSHIKA", col: C.roshika }]; if (!f.candles) return [{ sfx: "blow" }, { confetti: true }, { wait: 700 }, { say: "Make a wish.", who: "ASMITA", col: C.asmita }, { say: "I think I have one.", who: "ROSHIKA", col: C.roshika }, { flag: "candles" }, { music: "birthday" }, { sfx: "fanfare" }, { letter: true }, { wait: 900 }, { credits: true }]; return [{ say: "The cake is getting smaller, the lights are warm, and nobody seems in a hurry to leave.", who: "ROSHIKA", col: C.roshika }]; },
+    cake: function () { var f = window.G.flags; if (!f.finaleStarted) return [{ say: "A cake with 'ROSHIKA' on it. That is not subtle.", who: "ROSHIKA", col: C.roshika }]; if (!f.candles) return [{ sfx: "blow" }, { confetti: true }, { wait: 700 }, { say: "Make a wish.", who: "ASMITA", col: C.asmita }, { say: "I think I have one.", who: "ROSHIKA", col: C.roshika }, { flag: "candles" }, { music: "birthday" }, { sfx: "fanfare" }, { toast: "Take a moment. Talk to Nik when you're ready." }]; return [{ say: "The cake is getting smaller, the lights are warm, and nobody seems in a hurry to leave.", who: "ROSHIKA", col: C.roshika }]; },
     banner: function () { return [{ say: "HAPPY BIRTHDAY, ROSHIKA — hand-painted, slightly crooked, perfect.", who: "ROSHIKA", col: C.roshika }]; },
-    choying: function () { return [{ say: "The scooter made it up the hill. I did too. Huge day.", who: "CHOYING", col: C.choying }]; }, thapa: function () { return [{ say: "I was in charge of directions. Nobody got lost, mostly.", who: "THAPA", col: C.thapa }]; },
-    sarika: function () { return [{ say: "Cake first. Questions after.", who: "SARIKA", col: C.sarika }]; }, joe: function () { return [{ say: "Look at that view. Worth every signboard.", who: "JOE", col: C.joe }]; },
-    asmita: function () { return [{ say: "You arrived exactly when we needed you to. Obviously.", who: "ASMITA", col: C.asmita }]; }, nik: function () { return [{ say: "No pressure. Tonight is enough.", who: "NIK", col: C.nik }]; }
+    choying: function () { return [{ say: window.G.flags.candles ? "Good cake, good view, no scooter repairs. A perfect evening." : "The scooter made it up the hill. I did too. Huge day.", who: "CHOYING", col: C.choying }]; }, thapa: function () { return [{ say: window.G.flags.candles ? "I am taking credit for the route. Not the uphill bit." : "I was in charge of directions. Nobody got lost, mostly.", who: "THAPA", col: C.thapa }]; },
+    sarika: function () { return [{ say: window.G.flags.candles ? "Stay for the last slice. That is an instruction, not a suggestion." : "Cake first. Questions after.", who: "SARIKA", col: C.sarika }]; }, joe: function () { return [{ say: window.G.flags.candles ? "Some evenings do not need to become anything else. This one is enough." : "Look at that view. Worth every signboard.", who: "JOE", col: C.joe }]; },
+    asmita: function () { return [{ say: window.G.flags.candles ? "See? The spreadsheet was worth it." : "You arrived exactly when we needed you to. Obviously.", who: "ASMITA", col: C.asmita }]; }, nik: function () { return window.G.flags.candles ? [{ say: "Before the evening ends, I made you one last thing.", who: "NIK", col: C.nik }, { letter: true }, { credits: true }] : [{ say: "No pressure. Tonight is enough.", who: "NIK", col: C.nik }]; }
   };
   var triggers = [{ id: "phone", when: function () { var f = window.G.flags; return !!f.woke && !f.phoneShown; }, steps: phoneSteps }, { id: "groupchat", when: function () { var f = window.G.flags; return !!f.choying && !!f.thapa && !!f.sarika && !!f.joe && !!f.asmita && !f.invited; }, steps: groupSteps }];
   window.STORY = { intro: intro, objective: objective, quiz: QUIZ, quizResult: quizResult, finale: finale, letter: letter, credits: credits, triggers: triggers, scripts: { home: homeScripts, street: streetScripts, road: roadScripts, viewpoint: viewpointScripts }, colors: C };

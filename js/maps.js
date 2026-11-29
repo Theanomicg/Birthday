@@ -21,7 +21,7 @@
       w: 12, h: 10,
       tiles: [
         "IIIIINIIIIII",
-        "If[ffffTqfHI",
+        "If[ffffTqPHI",
         "If]ffffffffI",
         "IfffffggfffI",
         "IfffffggfffI",
@@ -38,6 +38,7 @@
         { x: 2,  y: 2, id: "bed" },
         { x: 10, y: 1, id: "shelf" },
         { x: 8,  y: 1, id: "guitar" },
+        { x: 9,  y: 1, id: "photos" },
         { x: 5,  y: 0, id: "window" }
       ],
       warps: [
@@ -188,12 +189,12 @@
     "1": "tree_tl", "2": "tree_tr", "3": "tree_bl", "4": "tree_br",
     "F": "fence", "L": "bench", "S": "sign", "O": "rock",
     "f": "floor", "I": "iwall", "[": "bed_t", "]": "bed_b", "q": "guitar",
-    "T": "table", "H": "shelf", "C": "counter", "M": "meds", "g": "rug",
+    "T": "table", "H": "shelf", "P": "photo_wall", "C": "counter", "M": "meds", "g": "rug",
     "V": "scooter", "K": "bike", "X": "cake",
     "a": "balloon_r", "e": "balloon_b", "o": "balloon_y",
     "z": "banner", "w": "water", "h": "hill", "p": "lamp", "=": "stripe"
   };
 
   /* solid tiles */
-  window.SOLID = "WREN1234FLOS[]THCMXaeozwhpKVq";
+  window.SOLID = "WREN1234FLOS[]THPCMXaeozwhpKVq";
 })();
