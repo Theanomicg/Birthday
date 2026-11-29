@@ -851,11 +851,13 @@
     if (G.mode !== "play" || G.menu || G.say || G.choice || G.blackBG) return;
     var obj = STORY.objective();
     /* Keep the task card out of the room's desk and doorway. */
-    var lines = wrapText(obj, 14);
+    /* A wider card keeps full destination names visible instead of
+       truncating the last line (for example, Asmita). */
+    var lines = wrapText(obj, 21);
     if (lines.length > 3) lines = lines.slice(0, 3);
     var maxLen = 0;
     for (var i = 0; i < lines.length; i++) maxLen = Math.max(maxLen, lines[i].length);
-    var w = Math.min(104, (maxLen + 2) * 6 + 14), h = lines.length * 9 + 8;
+    var w = Math.min(152, (maxLen + 2) * 6 + 14), h = lines.length * 9 + 8;
     var x = 4, y = 4;
     drawBox(x, y, w, h);
     for (var j = 0; j < lines.length; j++) {
