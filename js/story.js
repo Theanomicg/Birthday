@@ -138,7 +138,8 @@
       { say: "Good. Sit for one minute, then. You look like you have been sent on errands by a committee.", who: "SARIKA", col: C.sarika }, { say: "That is exactly what happened.", who: "ROSHIKA", col: C.roshika },
       { say: "Here. Biscuit, tea, and your clue. No fuss.", who: "SARIKA", col: C.sarika }, { say: "'Ask the person who treats every hill like a sermon.' That has to be Joe.", who: "ROSHIKA", col: C.roshika },
       { say: "Near the viewpoint road. There is a green sign now, before anyone complains.", who: "SARIKA", col: C.sarika }, { say: "You all know me too well.", who: "ROSHIKA", col: C.roshika },
-      { say: "Only the obvious things: you love The Beatles, notice every small detail, and rarely give yourself an easy day when life gets crowded.", who: "SARIKA", col: C.sarika },
+      { say: "Only the obvious things: you love The Beatles and notice every small detail.", who: "SARIKA", col: C.sarika },
+      { say: "You also rarely give yourself an easy day when life gets crowded.", who: "SARIKA", col: C.sarika },
       { say: "That was very accurately said for someone handing me a biscuit.", who: "ROSHIKA", col: C.roshika },
       { say: "The biscuit is doing emotional support work. Let it.", who: "SARIKA", col: C.sarika },
       { flag: "sarika" }, { sfx: "quest" }, { toast: "CLUE 3: Follow the green arrow to Joe" }
