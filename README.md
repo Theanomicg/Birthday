@@ -36,10 +36,7 @@ music/
 `.mp3`, `.ogg`, `.m4a`, and `.wav` are supported. If the files are absent, the
 built-in music plays instead.
 
-## Development
 
 Run `node tools/check.js` to validate maps and story scripts. Pixel art can be
 regenerated with `python tools/gen_tiles.py` and `python tools/gen_sprites.py`
 (Pillow required).
-
-Happy birthday, Roshika — from Nik.
