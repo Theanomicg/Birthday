@@ -1,10 +1,7 @@
-# ROSHIKA: The Birthday Quest
+# The Birthday Quest
 
 A small 8-bit birthday adventure — a gift from Nik.
 
-Follow a signposted clue trail through Development Area, reconnect with
-Roshika's guitar and Beatles records, and make your way to a birthday surprise
-at the Gangtok viewpoint.
 
 ## Play
 
