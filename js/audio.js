@@ -150,15 +150,26 @@
     musicNodes: [],     // queued chiptune oscillators; stopped when tracks change
     loopStart: 0,       // ctx time when current loop pass started
     ext: {},            // name -> HTMLAudioElement (loaded) | null (missing)
-    _lastBlip: 0
+    _lastBlip: 0,
+    volume: 1
   };
+
+  function setVolume(v) {
+    A.volume = v;
+    if (A.master) A.master.gain.value = 0.9 * v;
+    Object.keys(A.ext).forEach(function (name) {
+      if (A.ext[name]) A.ext[name].volume = v;
+    });
+    try { localStorage.setItem("roshikaQuestVolume", String(v)); } catch (e) {}
+    return v;
+  }
 
   function ensureCtx() {
     if (A.ctx) return A.ctx;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     A.ctx = new AC();
-    A.master = A.ctx.createGain(); A.master.gain.value = 0.9;
+    A.master = A.ctx.createGain(); A.master.gain.value = 0.9 * A.volume;
     A.musicG = A.ctx.createGain(); A.musicG.gain.value = 1.0;
     A.sfxG = A.ctx.createGain(); A.sfxG.gain.value = 0.7;
     A.musicG.connect(A.master); A.sfxG.connect(A.master);
@@ -177,6 +188,7 @@
         if (i >= list.length) return;
         var url = list[i++];
         var el = new Audio();
+        el.volume = A.volume;
         el.preload = "auto";
         el.loop = true;
         var done = false;
@@ -351,6 +363,27 @@
     step:    function () { tone(240, 200, 0.03, "triangle", 0.04); }
   };
 
+  function ambient(place) {
+    if (!ensureCtx() || A.volume === 0) return;
+    if (place === "viewpoint") {
+      noise(0.55, 0.025); tone(180, 130, 0.35, "sine", 0.025, 0.05);
+    } else if (place === "shop") {
+      tone(1550, 1850, 0.07, "sine", 0.045); tone(1850, 1550, 0.12, "sine", 0.035, 0.08);
+    } else if (place === "road") {
+      noise(0.22, 0.022); tone(95, 72, 0.28, "sawtooth", 0.025);
+    }
+  }
+
+  function cycleVolume() {
+    var next = A.volume > 0.75 ? 0.5 : A.volume > 0.1 ? 0 : 1;
+    return setVolume(next);
+  }
+
+  try {
+    var saved = parseFloat(localStorage.getItem("roshikaQuestVolume"));
+    if (saved === 0 || saved === 0.5 || saved === 1) A.volume = saved;
+  } catch (e) {}
+
   function sfx(name) { if (SFX[name]) SFX[name](); }
 
   function unlock() {
@@ -362,6 +395,9 @@
     play: play,
     stop: stopAll,
     sfx: sfx,
+    ambient: ambient,
+    cycleVolume: cycleVolume,
+    get volume() { return A.volume; },
     unlock: unlock,
     preload: preloadExternal,
     get current() { return A.cur ? A.cur.name : null; }

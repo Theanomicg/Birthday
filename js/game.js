@@ -46,7 +46,8 @@
     bumpAt: 0,
     player: null,
     npcState: {},
-    activeWalk: null
+    activeWalk: null,
+    sparkles: [], ambientAt: 0
   };
 
   /* ---------------- assets ---------------- */
@@ -229,6 +230,12 @@
   /* ---------------- toast ---------------- */
   function showToast(t) { G.toast = { text: t, t: 0 }; }
 
+  function interactionSparkle(tx, ty) {
+    for (var i = 0; i < 5; i++) {
+      G.sparkles.push({ x: tx * 16 + 8 + (i - 2) * 3, y: ty * 16 + 6 + (i % 2) * 4, t: 0.42 + i * 0.05 });
+    }
+  }
+
   /* ---------------- movement ---------------- */
   function tryMove(dir) {
     var p = G.player;
@@ -372,6 +379,7 @@
     }
     if (st.quiz) { startQuiz(st.quiz); G.waiting = true; G.waitKind = "quiz"; return true; }
     if (st.letter) { showLetter(); G.waiting = true; G.waitKind = "letter"; return true; }
+    if (st.memory) { showMemory(); G.waiting = true; G.waitKind = "memory"; return true; }
     if (st.credits) { startCredits(); G.waiting = true; G.waitKind = "credits"; return true; }
 
     /* synchronous steps */
@@ -514,7 +522,7 @@
   function talkNpc(n) {
     var id = nKey(n);
     var fn = id && STORY.scripts[G.map] && STORY.scripts[G.map][id];
-    if (fn) { AudioSys.sfx("confirm"); runScript(fn()); }
+    if (fn) { interactionSparkle(n.x, n.y); AudioSys.sfx("confirm"); runScript(fn()); }
     else AudioSys.sfx("cancel");
   }
 
@@ -527,7 +535,7 @@
 
   function talkHotspot(h) {
     var fn = STORY.scripts[G.map] && STORY.scripts[G.map][h.id];
-    if (fn) { AudioSys.sfx("confirm"); runScript(fn()); }
+    if (fn) { interactionSparkle(h.x, h.y); AudioSys.sfx("confirm"); runScript(fn()); }
     else AudioSys.sfx("cancel");
   }
 
@@ -592,6 +600,14 @@
     advance();
   }
 
+  function showMemory() { G.mode = "memory"; }
+  function closeMemory() {
+    G.mode = "script";
+    G.waiting = false;
+    G.waitKind = null;
+    advance();
+  }
+
   /* ---------------- credits ---------------- */
   function startCredits() {
     G.mode = "credits";
@@ -650,7 +666,7 @@
     ArrowLeft: "left", KeyA: "left",
     ArrowRight: "right", KeyD: "right",
     KeyZ: "confirm", Enter: "confirm", NumpadEnter: "confirm", Space: "confirm",
-    KeyX: "cancel", Escape: "cancel",
+    KeyX: "cancel", Escape: "cancel", KeyV: "volume",
     ShiftLeft: "run", ShiftRight: "run"
   };
 
@@ -683,6 +699,7 @@
 
       case "play":
         if (G.menu) {
+          if (action === "volume") { var mv = AudioSys.cycleVolume(); showToast("VOLUME: " + (mv === 0 ? "OFF" : (mv * 100) + "%")); break; }
           if (action === "confirm" || action === "cancel") { G.menu = false; G.mode = "play"; AudioSys.sfx("cancel"); }
           break;
         }
@@ -691,6 +708,7 @@
         break;
 
       case "menu":
+        if (action === "volume") { var v = AudioSys.cycleVolume(); showToast("VOLUME: " + (v === 0 ? "OFF" : (v * 100) + "%")); break; }
         if (action === "confirm" || action === "cancel") { G.menu = false; G.mode = "play"; AudioSys.sfx("cancel"); }
         break;
 
@@ -709,6 +727,10 @@
 
       case "letter":
         if (action === "confirm" || action === "cancel") { AudioSys.sfx("confirm"); closeLetter(); }
+        break;
+
+      case "memory":
+        if (action === "confirm" || action === "cancel") { AudioSys.sfx("confirm"); closeMemory(); }
         break;
 
       case "credits":
@@ -730,6 +752,16 @@
     if (G.toast) G.toast.t += dt;
     updateFade(dt);
     updateConfetti(dt);
+    for (var si = G.sparkles.length - 1; si >= 0; si--) {
+      G.sparkles[si].t -= dt;
+      if (G.sparkles[si].t <= 0) G.sparkles.splice(si, 1);
+    }
+
+    if (G.mode === "play" && !G.menu && now > G.ambientAt) {
+      var place = G.map === "viewpoint" ? "viewpoint" : G.map === "road" ? (G.player.tx < 9 ? "shop" : "road") : null;
+      if (place) AudioSys.ambient(place);
+      G.ambientAt = now + 5200 + Math.random() * 3800;
+    }
 
     if (G.mode === "play" && !G.menu) {
       /* player movement */
@@ -838,12 +870,33 @@
       }
     }
 
+    renderWorldPolish(c, now);
+
     /* evening tint */
     if (G.flags.invited && G.map !== "home") {
       ctx.fillStyle = "rgba(24,18,66,0.30)";
       ctx.fillRect(0, 0, VW, VH);
     }
     if (G.map === "viewpoint" && G.flags.invited) renderViewpointMist(now);
+  }
+
+  function renderWorldPolish(c, now) {
+    /* Small gold markers keep the active route readable without extra UI. */
+    var target = null, f = G.flags;
+    if (G.map === "street" && !f.choying) target = { x: 13, y: 5 };
+    else if (G.map === "street" && !f.thapa) target = { x: 9, y: 10 };
+    else if (G.map === "road" && !f.sarika) target = { x: 3, y: 7 };
+    else if (G.map === "road" && !f.joe) target = { x: 14, y: 11 };
+    if (target && Math.floor(now / 360) % 2 === 0) {
+      text("!", target.x * 16 + 6 - c.x, target.y * 16 - 8 - c.y, 6, "#ffe49a");
+    }
+    for (var i = 0; i < G.sparkles.length; i++) {
+      var s = G.sparkles[i], a = clamp(s.t / 0.65, 0, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#fff1a8";
+      ctx.fillRect(Math.round(s.x - c.x), Math.round(s.y - c.y - (1 - a) * 7), 2, 2);
+    }
+    ctx.globalAlpha = 1;
   }
 
   /* A little evening mist makes the viewpoint feel lived-in without obscuring play. */
@@ -1005,7 +1058,8 @@
       text(tasks[i][0], 36, 28 + i * 9, 6, done ? "#e8e8f4" : "#8f8fbf");
     }
     text("ARROWS/WASD: move \u00b7 Z: talk", 22, 126, 6, "#9c9cc8");
-    text("SHIFT: run \u00b7 X: close", 22, 137, 6, "#9c9cc8");
+    text("SHIFT: run \u00b7 V: volume \u00b7 X: close", 22, 137, 6, "#9c9cc8");
+    text("VOL " + (AudioSys.volume === 0 ? "OFF" : (AudioSys.volume * 100) + "%"), 206, 16, 6, "#8ef0a8", "right");
   }
 
   /* ---------------- render: title ---------------- */
@@ -1032,7 +1086,24 @@
     if (Math.floor(now / 550) % 2 === 0) {
       text("PRESS ENTER TO START", 120, 138, 8, "#ffe9a8", "center");
     }
-    text("ARROWS/WASD MOVE \u00b7 Z TALK \u00b7 X MENU", 120, 150, 6, "#8f8fbf", "center");
+    text("BEST WITH SOUND \u00b7 LAPTOP RECOMMENDED", 120, 150, 6, "#8f8fbf", "center");
+  }
+
+  function renderMemory(now) {
+    ctx.fillStyle = "#171426"; ctx.fillRect(0, 0, VW, VH);
+    for (var i = 0; i < 20; i++) { ctx.fillStyle = i % 3 ? "#493d65" : "#6d5c87"; ctx.fillRect((i * 29) % VW, (i * 47) % VH, 1, 1); }
+    ctx.fillStyle = "#f7f0de"; ctx.fillRect(31, 14, 178, 130);
+    ctx.fillStyle = "#d8c8a4"; ctx.fillRect(35, 18, 170, 92);
+    ctx.fillStyle = "#718eb0"; ctx.fillRect(39, 22, 162, 84);
+    ctx.fillStyle = "#506d75"; ctx.fillRect(39, 75, 162, 31);
+    ctx.fillStyle = "#314852"; ctx.fillRect(48, 66, 36, 40); ctx.fillRect(89, 54, 40, 52); ctx.fillRect(145, 63, 48, 43);
+    ctx.fillStyle = "#ffe49a"; for (var j = 0; j < 9; j++) ctx.fillRect(48 + j * 17, 70 + ((j * 11) % 17), 2, 2);
+    drawCharSprite("roshika", "down", Math.floor(now / 480) % 2, 89, 68, 1);
+    drawCharSprite("nik", "down", Math.floor(now / 480 + 1) % 2, 132, 68, 1);
+    text("GANGTOK", 120, 116, 8, "#51394d", "center");
+    text("30 NOVEMBER 2026", 120, 127, 6, "#6d5b51", "center");
+    text("FIRST YEAR TOGETHER", 120, 139, 6, "#6d5b51", "center");
+    if (Math.floor(now / 550) % 2 === 0) text("PRESS ENTER", 120, 151, 6, "#ffe49a", "center");
   }
 
   /* ---------------- render: credits ---------------- */
@@ -1085,6 +1156,7 @@
     ctx.clearRect(0, 0, VW, VH);
 
     if (G.mode === "title") { renderTitle(now); return; }
+    if (G.mode === "memory") { renderMemory(now); return; }
     if (G.mode === "credits") { renderCredits(now); renderConfetti(); renderFade(); return; }
 
     renderWorld(now);
