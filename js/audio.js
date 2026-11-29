@@ -138,7 +138,7 @@
 
   /* ---------- external file manifest (drop-in songs) ---------- */
   var EXT_CANDIDATES = {
-    cozy:     ["music/cozy.mp3", "music/cozy.ogg", "music/cozy.m4a", "music/cozy.wav"],
+    cozy:     ["music/cozy.mp3", "music/cozy.ogg", "music/cozy.m4a", "music/cozy.wav", "music/pokemon-emerald-theme.mp3"],
     birthday: ["music/birthday.mp3", "music/birthday.ogg", "music/birthday.m4a", "music/birthday.wav"]
   };
 
