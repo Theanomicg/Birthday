@@ -263,10 +263,8 @@ def body_side(style, opts):
 CHARS = {
     "roshika": dict(
         hair_style="normal",
-        # A warm jacket and denim make the player easy to distinguish from
-        # street NPCs and the dark path, while preserving her dark hair.
-        pal=pal(DARK_HAIR, BROWN_SKIN, (176, 76, 104), (136, 50, 78),
-                (62, 82, 120), (44, 60, 94), (38, 34, 42),
+        pal=pal(DARK_HAIR, BROWN_SKIN, (58, 56, 66), (40, 38, 48),
+                (34, 34, 40), (24, 24, 30), (16, 16, 20),
                 (214, 218, 224), (170, 176, 184), (255, 255, 255)),
         style="pants",
         opts=dict(has_watch=True),
